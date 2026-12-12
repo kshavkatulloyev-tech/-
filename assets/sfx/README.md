@@ -45,6 +45,10 @@ CC0: тижорий видеоларда эркин ишлатиш мумкин,
 | `water_stream_2.mp3` | Сув оқими — орқа фон | 24.3 с | 2:00 | [Shain_T](https://freesound.org/people/Shain_T/sounds/352962) |
 | `whoosh_1.mp3` | Юмшоқ whoosh — кадр алмашиши | 1.0 с | 2:06 | [ludvique](https://freesound.org/people/ludvique/sounds/71852) |
 | `whoosh_2.mp3` | Юмшоқ whoosh — кадр алмашиши | 0.9 с | 2:08 | [Joao_Janz](https://freesound.org/people/Joao_Janz/sounds/485250) |
+| `riser_1.mp3` | Riser — кутилиш, чўққига кўтарилиш | 2.0 с | `riser_namuna.mp3` | [Rizzard](https://freesound.org/people/Rizzard/sounds/561207) |
+| `riser_2.mp3` | Riser — кутилиш, чўққига кўтарилиш | 2.0 с | `riser_namuna.mp3` | [magnuswaker](https://freesound.org/people/magnuswaker/sounds/522095) |
+| `riser_3.mp3` | Riser + зарба (hit) | 4.2 с | `riser_namuna.mp3` | [AudioPapkin](https://freesound.org/people/AudioPapkin/sounds/649826) |
+| `riser_4.mp3` | Оқ шовқин riser (узун) | 7.5 с | `riser_namuna.mp3` | [loonatix65](https://freesound.org/people/loonatix65/sounds/325232) |
 
 Тўлиқ маълумот (ҳавола, лицензия): `credits.json`. Янги товушлар қидириш: Openverse API (`api.openverse.org/v1/audio/?q=...&license=cc0&source=freesound`), файллар `cdn.freesound.org` дан.
 
