@@ -1,0 +1,506 @@
+[
+ {
+  "text": "Тиззангиз",
+  "latin": "Tizzangiz",
+  "start": 0.28,
+  "end": 0.88
+ },
+ {
+  "text": "зинадан",
+  "latin": "zinadan",
+  "start": 0.88,
+  "end": 1.32
+ },
+ {
+  "text": "чиқаётганда",
+  "latin": "chiqayotganda",
+  "start": 1.4,
+  "end": 2.04
+ },
+ {
+  "text": "эмас,",
+  "latin": "emas,",
+  "start": 2.12,
+  "end": 2.48
+ },
+ {
+  "text": "тушаётганда",
+  "latin": "tushayotganda",
+  "start": 2.48,
+  "end": 3.24
+ },
+ {
+  "text": "кўпроқ",
+  "latin": "ko'proq",
+  "start": 3.32,
+  "end": 3.68
+ },
+ {
+  "text": "оғрийдими?",
+  "latin": "og'riydimi?",
+  "start": 3.68,
+  "end": 4.72
+ },
+ {
+  "text": "Буни",
+  "latin": "Buni",
+  "start": 4.76,
+  "end": 5.0
+ },
+ {
+  "text": "кўпчилик",
+  "latin": "ko'pchilik",
+  "start": 5.08,
+  "end": 5.52
+ },
+ {
+  "text": "сезади,",
+  "latin": "sezadi,",
+  "start": 5.6,
+  "end": 6.24
+ },
+ {
+  "text": "лекин",
+  "latin": "lekin",
+  "start": 6.2,
+  "end": 6.48
+ },
+ {
+  "text": "сабабини",
+  "latin": "sababini",
+  "start": 6.56,
+  "end": 7.08
+ },
+ {
+  "text": "билмайди.",
+  "latin": "bilmaydi.",
+  "start": 7.12,
+  "end": 7.96
+ },
+ {
+  "text": "Зинадан",
+  "latin": "Zinadan",
+  "start": 7.96,
+  "end": 8.56
+ },
+ {
+  "text": "тушганда",
+  "latin": "tushganda",
+  "start": 8.68,
+  "end": 9.08
+ },
+ {
+  "text": "тиззага",
+  "latin": "tizzaga",
+  "start": 9.16,
+  "end": 9.6
+ },
+ {
+  "text": "тушадиган",
+  "latin": "tushadigan",
+  "start": 9.68,
+  "end": 10.12
+ },
+ {
+  "text": "юк",
+  "latin": "yuk",
+  "start": 10.16,
+  "end": 10.4
+ },
+ {
+  "text": "вазнингиздан",
+  "latin": "vazningizdan",
+  "start": 10.48,
+  "end": 11.24
+ },
+ {
+  "text": "бир",
+  "latin": "bir",
+  "start": 11.28,
+  "end": 11.44
+ },
+ {
+  "text": "неча",
+  "latin": "necha",
+  "start": 11.48,
+  "end": 11.68
+ },
+ {
+  "text": "баробар",
+  "latin": "barobar",
+  "start": 11.72,
+  "end": 12.2
+ },
+ {
+  "text": "ошиб",
+  "latin": "oshib",
+  "start": 12.24,
+  "end": 12.56
+ },
+ {
+  "text": "кетади.",
+  "latin": "ketadi.",
+  "start": 12.6,
+  "end": 13.52
+ },
+ {
+  "text": "Тиззангизда",
+  "latin": "Tizzangizda",
+  "start": 13.56,
+  "end": 14.48
+ },
+ {
+  "text": "яширин",
+  "latin": "yashirin",
+  "start": 14.48,
+  "end": 14.92
+ },
+ {
+  "text": "касаллик",
+  "latin": "kasallik",
+  "start": 14.96,
+  "end": 15.4
+ },
+ {
+  "text": "бўлса,",
+  "latin": "bo'lsa,",
+  "start": 15.48,
+  "end": 15.84
+ },
+ {
+  "text": "у",
+  "latin": "u",
+  "start": 15.84,
+  "end": 16.0
+ },
+ {
+  "text": "бу",
+  "latin": "bu",
+  "start": 16.04,
+  "end": 16.2
+ },
+ {
+  "text": "юкламани",
+  "latin": "yuklamani",
+  "start": 16.24,
+  "end": 16.84
+ },
+ {
+  "text": "кўтаролмайди.",
+  "latin": "ko'tarolmaydi.",
+  "start": 16.88,
+  "end": 18.32
+ },
+ {
+  "text": "Тиззани",
+  "latin": "Tizzani",
+  "start": 18.32,
+  "end": 18.96
+ },
+ {
+  "text": "сон",
+  "latin": "son",
+  "start": 19.0,
+  "end": 19.24
+ },
+ {
+  "text": "мушаклари",
+  "latin": "mushaklari",
+  "start": 19.36,
+  "end": 19.88
+ },
+ {
+  "text": "ушлаб",
+  "latin": "ushlab",
+  "start": 19.96,
+  "end": 20.32
+ },
+ {
+  "text": "туради.",
+  "latin": "turadi.",
+  "start": 20.36,
+  "end": 21.16
+ },
+ {
+  "text": "Агар",
+  "latin": "Agar",
+  "start": 21.12,
+  "end": 21.32
+ },
+ {
+  "text": "бу",
+  "latin": "bu",
+  "start": 21.4,
+  "end": 21.6
+ },
+ {
+  "text": "мушаклар",
+  "latin": "mushaklar",
+  "start": 21.6,
+  "end": 22.16
+ },
+ {
+  "text": "заифлашган",
+  "latin": "zaiflashgan",
+  "start": 22.2,
+  "end": 22.96
+ },
+ {
+  "text": "бўлса",
+  "latin": "bo'lsa",
+  "start": 23.0,
+  "end": 23.24
+ },
+ {
+  "text": "ёки",
+  "latin": "yoki",
+  "start": 23.28,
+  "end": 23.52
+ },
+ {
+  "text": "тоғай",
+  "latin": "tog'ay",
+  "start": 23.52,
+  "end": 23.96
+ },
+ {
+  "text": "ейила",
+  "latin": "yeyila",
+  "start": 24.04,
+  "end": 24.44
+ },
+ {
+  "text": "бошлаган",
+  "latin": "boshlagan",
+  "start": 24.44,
+  "end": 24.68
+ },
+ {
+  "text": "бўлса.",
+  "latin": "bo'lsa.",
+  "start": 24.68,
+  "end": 24.96
+ },
+ {
+  "text": "Оғриқ",
+  "latin": "Og'riq",
+  "start": 25.48,
+  "end": 25.88
+ },
+ {
+  "text": "айнан",
+  "latin": "aynan",
+  "start": 25.88,
+  "end": 26.24
+ },
+ {
+  "text": "шу",
+  "latin": "shu",
+  "start": 26.28,
+  "end": 26.44
+ },
+ {
+  "text": "пайтда",
+  "latin": "paytda",
+  "start": 26.44,
+  "end": 26.841
+ },
+ {
+  "text": "билинади.",
+  "latin": "bilinadi.",
+  "start": 26.841,
+  "end": 27.601
+ },
+ {
+  "text": "Оғриқни",
+  "latin": "Og'riqni",
+  "start": 27.601,
+  "end": 28.281
+ },
+ {
+  "text": "эътиборсиз",
+  "latin": "e'tiborsiz",
+  "start": 28.281,
+  "end": 28.841
+ },
+ {
+  "text": "қолдирманг.",
+  "latin": "qoldirmang.",
+  "start": 28.961,
+  "end": 30.282
+ },
+ {
+  "text": "Мутахассис",
+  "latin": "Mutaxassis",
+  "start": 30.242,
+  "end": 31.042
+ },
+ {
+  "text": "кўригидан",
+  "latin": "ko'rigidan",
+  "start": 31.082,
+  "end": 31.602
+ },
+ {
+  "text": "кейин",
+  "latin": "keyin",
+  "start": 31.682,
+  "end": 31.882
+ },
+ {
+  "text": "физиотерапия",
+  "latin": "fizioterapiya",
+  "start": 31.882,
+  "end": 32.843
+ },
+ {
+  "text": "ва",
+  "latin": "va",
+  "start": 32.923,
+  "end": 33.043
+ },
+ {
+  "text": "махсус",
+  "latin": "maxsus",
+  "start": 33.043,
+  "end": 33.283
+ },
+ {
+  "text": "машқлар",
+  "latin": "mashqlar",
+  "start": 33.363,
+  "end": 33.763
+ },
+ {
+  "text": "тиззани",
+  "latin": "tizzani",
+  "start": 33.803,
+  "end": 34.323
+ },
+ {
+  "text": "мустаҳкамлашга",
+  "latin": "mustahkamlashga",
+  "start": 34.363,
+  "end": 35.243
+ },
+ {
+  "text": "ёрдам",
+  "latin": "yordam",
+  "start": 35.243,
+  "end": 35.644
+ },
+ {
+  "text": "беради.",
+  "latin": "beradi.",
+  "start": 35.644,
+  "end": 36.284
+ },
+ {
+  "text": "Сиздачи,",
+  "latin": "Sizdachi,",
+  "start": 36.364,
+  "end": 37.764
+ },
+ {
+  "text": "тиззангиз",
+  "latin": "tizzangiz",
+  "start": 37.764,
+  "end": 38.605
+ },
+ {
+  "text": "қачон",
+  "latin": "qachon",
+  "start": 38.605,
+  "end": 38.925
+ },
+ {
+  "text": "кўпроқ",
+  "latin": "ko'proq",
+  "start": 38.965,
+  "end": 39.365
+ },
+ {
+  "text": "оғрийди",
+  "latin": "og'riydi",
+  "start": 39.365,
+  "end": 39.885
+ },
+ {
+  "text": "—",
+  "latin": "—",
+  "start": 40.005,
+  "end": 40.045
+ },
+ {
+  "text": "чиққандами",
+  "latin": "chiqqandami",
+  "start": 40.045,
+  "end": 40.685
+ },
+ {
+  "text": "ёки",
+  "latin": "yoki",
+  "start": 40.805,
+  "end": 41.045
+ },
+ {
+  "text": "тушгандами?",
+  "latin": "tushgandami?",
+  "start": 41.045,
+  "end": 42.126
+ },
+ {
+  "text": "Изоҳга",
+  "latin": "Izohga",
+  "start": 42.486,
+  "end": 43.206
+ },
+ {
+  "text": "ёзинг.",
+  "latin": "yozing.",
+  "start": 43.246,
+  "end": 43.926
+ },
+ {
+  "text": "Ҳабибуллоҳ",
+  "latin": "Habibulloh",
+  "start": 43.926,
+  "end": 44.807
+ },
+ {
+  "text": "Шамс",
+  "latin": "Shams",
+  "start": 44.847,
+  "end": 45.247
+ },
+ {
+  "text": "клиникаси",
+  "latin": "klinikasi",
+  "start": 45.327,
+  "end": 46.007
+ },
+ {
+  "text": "жонга",
+  "latin": "jonga",
+  "start": 46.567,
+  "end": 47.087
+ },
+ {
+  "text": "шифо",
+  "latin": "shifo",
+  "start": 47.127,
+  "end": 47.447
+ },
+ {
+  "text": "ҳам",
+  "latin": "ham",
+  "start": 47.488,
+  "end": 47.728
+ },
+ {
+  "text": "оро.",
+  "latin": "oro.",
+  "start": 47.808,
+  "end": 49.448
+ }
+]
