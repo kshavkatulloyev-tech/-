@@ -11,6 +11,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 W, H, FPS = 1080, 1920, 30
 FONT = "Inter"
+AUDIO = os.environ.get("AUDIO", "audio")      # audio (Мадина) ёки audio_el (Клиника Вобкент)
+LANG = os.environ.get("LANG_SCRIPT", "cyr")   # cyr ёки lat — экрандаги ёзувлар
+OUTNAME = os.environ.get("OUTNAME", "bel-osteoxondroz.mp4")
+A = "\u02bb"  # ўзбек лотин ёзувидаги oʻ, gʻ белгиси
+LAT = {
+ "Ҳабибулло Шамс": "Habibullo Shams", "физиотерапия ва реабилитация клиникаси": "fizioterapiya va reabilitatsiya klinikasi",
+ "Белингиз оғрийдими?": f"Belingiz og{A}riydimi?", "БЕЛ ОСТЕОХОНДРОЗИ": "BEL OSTEOXONDROZI",
+ "Умуртқа ва диск": "Umurtqa va disk", "Умуртқа": "Umurtqa", "Диск": "Disk", "Диск = амортизатор": "Disk = amortizator",
+ "Диск нима бўлади?": f"Disk nima bo{A}ladi?", "Диск сувсизланади": "Disk suvsizlanadi", "Нерв қисилади!": "Nerv qisiladi!",
+ "Асосий сабаблари": "Asosiy sabablari", "Узоқ ўтириш": f"Uzoq o{A}tirish", "Оғир юк кўтариш": f"Og{A}ir yuk ko{A}tarish",
+ "Кам ҳаракат": "Kam harakat", "Ортиқча вазн": "Ortiqcha vazn", "50 кг": "50 kg", "+кг": "+kg",
+ "Белгилари": "Belgilari", "Белдаги оғриқ": f"Beldagi og{A}riq", "Оёққа тарқалувчи оғриқ": f"Oyoqqa tarqaluvchi og{A}riq",
+ "Увишиш": "Uvishish", "Ҳаракат чекланиши": "Harakat cheklanishi",
+ "Клиникада даволаш": "Klinikada davolash", "Кинезиотерапия": "Kineziterapiya", "Массаж": "Massaj",
+ "Лазер терапия": "Lazer terapiya", "ТЕКАР терапия": "TEKAR terapiya",
+ "Оғриқ камаяди  •  Ҳаракат тикланади": f"Og{A}riq kamayadi  •  Harakat tiklanadi",
+ "Даволаш усулини шифокор кўрикдан сўнг белгилайди": f"Davolash usulini shifokor ko{A}rikdan so{A}ng belgilaydi",
+ "Оғриқни кутиб ўтирманг!": f"Og{A}riqni kutib o{A}tirmang!",
+ "Бухоро вил., Вобкент тумани, Зиё кўчаси": f"Buxoro vil., Vobkent tumani, Ziyo ko{A}chasi",
+ "Мўлжал: Вобкент ТТБ, 888 Аптека": f"Mo{A}ljal: Vobkent TTB, 888 Apteka",
+ "«Жонга шифо ҳам оро!»": "«Jonga shifo ham oro!»",
+}
+def T(s): return LAT.get(s, s) if LANG == "lat" else s
 
 # ---------- ранглар ----------
 def hx(s, a=1.0):
@@ -48,6 +71,7 @@ def font(c, size, bold=True):
     c.set_font_size(size)
 
 def text(c, s, x, y, size, col, align="c", bold=True):
+    s = T(s)
     font(c, size, bold)
     e = c.text_extents(s)
     if align == "c": x0 = x - e.x_advance / 2
@@ -59,6 +83,7 @@ def text(c, s, x, y, size, col, align="c", bold=True):
     return e.x_advance
 
 def wrap(c, s, size, maxw, bold=True):
+    s = T(s)
     font(c, size, bold)
     words, lines, cur = s.split(), [], ""
     for w_ in words:
@@ -108,6 +133,7 @@ def shadow_card(c, x, y, w, h, r, fill=WHITE, a=1.0):
     rrect(c, x, y, w, h, r); c.fill()
 
 def pill(c, s, cx, cy, size, bg, fg, a=1.0, padx=34, pady=20):
+    s = T(s)
     font(c, size); e = c.text_extents(s)
     w, h = e.x_advance + padx * 2, size + pady * 2
     c.set_source_rgba(bg[0], bg[1], bg[2], bg[3] * a)
@@ -154,9 +180,9 @@ PRE, POST = 0.45, 0.95
 durs, sents = [], []
 for i in range(1, 8):
     d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                                       "-of", "csv=p=0", os.path.join(HERE, f"audio/s{i}.mp3")]))
+                                       "-of", "csv=p=0", os.path.join(HERE, f"{AUDIO}/s{i}.mp3")]))
     durs.append(d)
-    sents.append(json.load(open(os.path.join(HERE, f"audio/s{i}.json"))))
+    sents.append(json.load(open(os.path.join(HERE, f"{AUDIO}/s{i}.json"))))
 SCENE_LEN = [d + PRE + POST for d in durs]
 SCENE_LEN[-1] += 1.8
 STARTS = [sum(SCENE_LEN[:i]) for i in range(7)]
@@ -173,6 +199,17 @@ CYR = [
       "ҳаракатни тиклашга", "ёрдам беради."]],
     [["Оғриқни кутиб ўтирманг!"], ["Ҳозироқ қўнғироқ қилинг."], ["Жонга шифо ҳам оро!"]],
 ]
+LATCAP = [
+    [[f"Belingiz tez-tez og{A}riydimi?"], ["Ertalab egilish qiyinmi?"], ["Bu bel osteoxondrozi", f"belgisi bo{A}lishi mumkin."]],
+    [["Umurtqalar orasida", "yumshoq disklar bor."], ["Ular amortizator", "vazifasini bajaradi."]],
+    [[f"Yillar o{A}tib, disk suvini", f"yo{A}qotadi, yupqalashadi."], ["Umurtqalar yaqinlashib, nerv qisiladi", f"va og{A}riq paydo bo{A}ladi."]],
+    [[f"Asosiy sabablari: uzoq o{A}tirish,", f"og{A}ir yuk ko{A}tarish,", "||", "kam harakat", "va ortiqcha vazn."]],
+    [[f"Belgilari: beldagi og{A}riq,", f"oyoqqa tarqaladigan og{A}riq,", "||", "uvishish va", "harakat cheklanishi."]],
+    [["Habibullo Shams klinikasida", "kineziterapiya, massaj,", "||", "lazer va TEKAR terapiyasi", f"og{A}riqni kamaytirib,", "||",
+      "harakatni tiklashga", "yordam beradi."]],
+    [[f"Og{A}riqni kutib o{A}tirmang!"], [f"Hoziroq qo{A}ng{A}iroq qiling."], ["Jonga shifo ham oro!"]],
+]
+if LANG == "lat": CYR = LATCAP
 CAPS = []  # (start, end, [lines])
 for si in range(7):
     base = STARTS[si] + PRE
@@ -348,6 +385,7 @@ def spine(c, t, cx, top, disc_h, disc_col, nucleus_s, drop=None, labels=True, ne
 
 def label_arrow(c, s, tx, ty, px, py, a, col=NAVY, size=40, bg=WHITE):
     if a <= 0: return
+    s = T(s)
     font(c, size); e = c.text_extents(s)
     w, h = e.x_advance + 44, size + 34
     c.set_source_rgba(col[0], col[1], col[2], a); c.set_line_width(5)
@@ -676,7 +714,7 @@ def main():
             T = float(s); c = cairo.Context(surf); render_frame(c, T)
             surf.write_to_png(os.path.join(out, f"still_{T:05.1f}.png"))
         return
-    silent = os.path.join(out, "_video.mp4")
+    silent = os.path.join(out, "_video_" + OUTNAME)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                            "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
@@ -688,7 +726,7 @@ def main():
     # овоз: ҳикоя + эффектлар
     inputs, filt, labels = [], [], []
     for i in range(7):
-        inputs += ["-i", os.path.join(HERE, f"audio/s{i + 1}.mp3")]
+        inputs += ["-i", os.path.join(HERE, f"{AUDIO}/s{i + 1}.mp3")]
         ms = int((STARTS[i] + PRE) * 1000)
         filt.append(f"[{i + 1}:a]adelay={ms}|{ms},volume=1.0[n{i}]"); labels.append(f"[n{i}]")
     sfxdir = os.path.join(ROOT, "assets/sfx")
@@ -699,7 +737,7 @@ def main():
         filt.append(f"[{j}:a]atrim=0:2.5,afade=t=out:st=2.0:d=0.5,adelay={ms}|{ms},volume={v}[e{k}]"); labels.append(f"[e{k}]")
     filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:dropout_transition=0,"
                 "aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
-    final = os.path.join(out, "bel-osteoxondroz.mp4")
+    final = os.path.join(out, OUTNAME)
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", silent] + inputs +
                           ["-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
                            "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.2f}", "-movflags", "+faststart", final])
