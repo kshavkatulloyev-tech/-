@@ -135,7 +135,7 @@ const CornerLogo: React.FC = () => {
 };
 
 // ---------- the chamber ----------
-const Chamber: React.FC<{ width: number; needle: number; bubbles: number; glow?: number }> = ({ width, needle, bubbles, glow = 0 }) => {
+export const Chamber: React.FC<{ width: number; needle: number; bubbles: number; glow?: number }> = ({ width, needle, bubbles, glow = 0 }) => {
   const f = useCurrentFrame();
   const bub = Array.from({ length: 14 }, (_, i) => i);
   return (
@@ -810,6 +810,56 @@ export const Reel: React.FC = () => {
           <Audio src={staticFile(`sfx/${x.file}.mp3`)} volume={x.vol} />
         </Sequence>
       ))}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- cover (Reels thumbnail) ----------
+// Key content stays inside the centre 1080x1350 area that the profile grid shows.
+export const Cover: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${SKY} 0%, #F4FAFF 60%, #FFFFFF 100%)` }}>
+      <svg width="1080" height="1920" style={{ position: "absolute" }}>
+        {Array.from({ length: 24 }, (_, i) => (
+          <rect key={i} x="535" y="120" width="10" height="300" rx="5" fill={GOLD} opacity="0.35" transform={`rotate(${i * 15} 540 1010)`} />
+        ))}
+        <circle cx="540" cy="1010" r="420" fill="#fff" opacity="0.55" />
+        <path d="M0 1720 C 300 1660, 700 1800, 1080 1700 L1080 1920 L0 1920 Z" fill={GREEN} opacity={0.12} />
+        <path d="M0 1790 C 360 1730, 760 1860, 1080 1770 L1080 1920 L0 1920 Z" fill={BLUE} opacity={0.1} />
+      </svg>
+      <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 18 }}>
+        <Img src={staticFile("img/logo-gold-spine.png")} style={{ width: 120, height: 120 }} />
+      </div>
+      <div style={{ position: "absolute", top: 470, left: 60, right: 60, textAlign: "center" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 158, color: BLUE, lineHeight: 1, letterSpacing: 1 }}>BARO</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 158, color: BLUE, lineHeight: 1, letterSpacing: 1 }}>KAMERA</div>
+        <div style={{ margin: "26px auto 0", height: 14, width: 560, background: GOLD, borderRadius: 7 }} />
+      </div>
+      <div style={{ position: "absolute", top: 870, left: 60 }}>
+        <Chamber width={960} needle={30} bubbles={1} glow={1} />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 1390,
+          left: 130,
+          right: 130,
+          padding: "26px 0",
+          borderRadius: 60,
+          background: GREEN,
+          textAlign: "center",
+          fontFamily: FONT,
+          fontWeight: 900,
+          fontSize: 58,
+          color: "#fff",
+          boxShadow: "0 18px 44px rgba(59,169,53,0.35)",
+        }}
+      >
+        Qanday ishlaydi?
+      </div>
+      <div style={{ position: "absolute", top: 1540, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 44, color: BLUE }}>
+        Habibullo Shams klinikasi · Vobkent
+      </div>
     </AbsoluteFill>
   );
 };
