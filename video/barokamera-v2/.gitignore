@@ -1,0 +1,5 @@
+.venv/
+film/node_modules/
+raw*.mp4
+material/*.svs
+material/level0.png

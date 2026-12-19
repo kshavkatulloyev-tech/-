@@ -1,0 +1,9 @@
+Barokamera — trial 2
+
+Specimen: Aperio CMU-1 test slide (CMU-1-Small-Region.svs), CC0 1.0, OpenSlide test data (openslide.cs.cmu.edu/download/openslide-testdata/Aperio/); copy from huggingface.co/datasets/RendeiroLab/LazySlide-data (sample.svs, same sha256).
+Voice: ElevenLabs, cloned voice «Клиника Вобкент» (the clinic's own), model eleven_v4.
+Sound effects: the clinic's CC0 library (assets/sfx, Freesound via Openverse; see assets/sfx/credits.json).
+Fonts: Barlow Condensed, IBM Plex Mono, Noto Sans, Montserrat — SIL Open Font License 1.1 (via Fontsource).
+Logo and doctor photo: Habibullo Shams clinic, supplied by the clinic.
+Opening shot: built from the video-shotcraft card `stroke-segment-build` (Apache-2.0).
+Rendered with Remotion (free licence for teams of up to 3).
