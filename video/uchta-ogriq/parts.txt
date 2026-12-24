@@ -1,0 +1,122 @@
+FMA16202	sacrum
+FMA7163	skin
+FMA10014	ninth thoracic vertebra
+FMA10037	tenth thoracic vertebra
+FMA10059	eleventh thoracic vertebra
+FMA10081	twelfth thoracic vertebra
+FMA10458	intervertebral disk of first thoracic vertebra
+FMA13072	first lumbar vertebra
+FMA13073	second lumbar vertebra
+FMA13074	third lumbar vertebra
+FMA13075	fourth lumbar vertebra
+FMA13076	fifth lumbar vertebra
+FMA13495	intervertebral disk of second thoracic vertebra
+FMA13500	intervertebral disk of third thoracic vertebra
+FMA13501	intervertebral disk of fourth thoracic vertebra
+FMA13502	intervertebral disk of fifth thoracic vertebra
+FMA13503	intervertebral disk of sixth thoracic vertebra
+FMA13504	intervertebral disk of seventh thoracic vertebra
+FMA13505	intervertebral disk of eighth thoracic vertebra
+FMA13506	intervertebral disk of ninth thoracic vertebra
+FMA13507	intervertebral disk of tenth thoracic vertebra
+FMA13508	intervertebral disk of eleventh thoracic vertebra
+FMA13509	intervertebral disk of twelfth thoracic vertebra
+FMA16033	intervertebral disk of first lumbar vertebra
+FMA16034	intervertebral disk of second lumbar vertebra
+FMA16035	intervertebral disk of third lumbar vertebra
+FMA16036	intervertebral disk of fourth lumbar vertebra
+FMA16037	intervertebral disk of fifth lumbar vertebra
+FMA16586	right hip bone
+FMA16587	left hip bone
+FMA230986	middle phalanx of right little toe
+FMA230988	middle phalanx of left little toe
+FMA24474	right femur
+FMA24475	left femur
+FMA24477	right tibia
+FMA24478	left tibia
+FMA24480	right fibula
+FMA24481	left fibula
+FMA24482	right talus
+FMA24483	left talus
+FMA24486	right patella
+FMA24487	left patella
+FMA24497	right calcaneus
+FMA24498	left calcaneus
+FMA24500	navicular bone of right foot
+FMA24501	navicular bone of left foot
+FMA24507	right first metatarsal bone
+FMA24508	left first metatarsal bone
+FMA24509	right second metatarsal bone
+FMA24510	left second metatarsal bone
+FMA24511	right third metatarsal bone
+FMA24512	left third metatarsal bone
+FMA24513	right fourth metatarsal bone
+FMA24514	left fourth metatarsal bone
+FMA24515	right fifth metatarsal bone
+FMA24516	left fifth metatarsal bone
+FMA24521	right medial cuneiform bone
+FMA24522	left medial cuneiform bone
+FMA24523	right intermediate cuneiform bone
+FMA24524	left intermediate cuneiform bone
+FMA24525	right lateral cuneiform bone
+FMA24526	left lateral cuneiform bone
+FMA24528	right cuboid bone
+FMA24529	left cuboid bone
+FMA32634	proximal phalanx of right second toe
+FMA32635	proximal phalanx of left second toe
+FMA32636	proximal phalanx of right third toe
+FMA32637	proximal phalanx of left third toe
+FMA32638	proximal phalanx of right fourth toe
+FMA32639	proximal phalanx of left fourth toe
+FMA32640	proximal phalanx of right little toe
+FMA32641	proximal phalanx of left little toe
+FMA32642	middle phalanx of right second toe
+FMA32643	middle phalanx of left second toe
+FMA32644	middle phalanx of right third toe
+FMA32645	middle phalanx of left third toe
+FMA32646	middle phalanx of right fourth toe
+FMA32647	middle phalanx of left fourth toe
+FMA32650	distal phalanx of right big toe
+FMA32651	distal phalanx of left big toe
+FMA32652	distal phalanx of right second toe
+FMA32653	distal phalanx of left second toe
+FMA32654	distal phalanx of right third toe
+FMA32655	distal phalanx of left third toe
+FMA32656	distal phalanx of right fourth toe
+FMA32657	distal phalanx of left fourth toe
+FMA32658	distal phalanx of right little toe
+FMA32659	distal phalanx of left little toe
+FMA43253	proximal phalanx of right big toe
+FMA43254	proximal phalanx of left big toe
+FMA7857	right first rib
+FMA7882	right second rib
+FMA7909	right third rib
+FMA7957	right fourth rib
+FMA7987	left first rib
+FMA8012	left second rib
+FMA8039	left third rib
+FMA8066	right fifth rib
+FMA8093	left fifth rib
+FMA8148	left fourth rib
+FMA8175	right sixth rib
+FMA8202	left sixth rib
+FMA8229	right seventh rib
+FMA8256	left seventh rib
+FMA8283	right eighth rib
+FMA8310	left eighth rib
+FMA8364	right ninth rib
+FMA8391	left ninth rib
+FMA8445	right tenth rib
+FMA8472	left tenth rib
+FMA8531	right eleventh rib
+FMA8532	left eleventh rib
+FMA8533	right twelfth rib
+FMA8534	left twelfth rib
+FMA9165	first thoracic vertebra
+FMA9187	second thoracic vertebra
+FMA9209	third thoracic vertebra
+FMA9248	fourth thoracic vertebra
+FMA9922	fifth thoracic vertebra
+FMA9945	sixth thoracic vertebra
+FMA9968	seventh thoracic vertebra
+FMA9991	eighth thoracic vertebra
