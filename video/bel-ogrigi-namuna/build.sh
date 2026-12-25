@@ -8,7 +8,7 @@ master() { # picture args..., sound, out : -14 LUFS, two passes
   local snd=$1 out=$2; shift 2
   local m; m=$(ffmpeg -hide_banner -nostats -i "$snd" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p')
   v() { echo "$m" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
-  ffmpeg -y -v error "$@" -i "$snd" -t 13.5 -af "afade=t=out:st=12.9:d=.6,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000" \
+  ffmpeg -y -v error "$@" -i "$snd" -t 13.5 -af "afade=t=out:st=12.9:d=0.6,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000" \
     -vf scale=out_range=tv:out_color_matrix=bt709,format=yuv420p -c:v libx264 -crf 18 -preset medium -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart "$out"; }
 if [ "${1:-all}" != chiziq ]; then
   node "$HERE/anatomiya/frames.mjs" "$W/af" 1 2 0:13.5:30
