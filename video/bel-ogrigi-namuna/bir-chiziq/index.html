@@ -1,0 +1,73 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><style>@font-face{font-family:Cav;src:url(fonts/Caveat.ttf);font-weight:400 700}
+html,body{margin:0;background:#F4EFE4;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script type="module">
+import {clamp,lerp,seg,ss,eio,track,mulberry,vnoise,TAU} from '/core/lib.js';
+const W=innerWidth,H=innerHeight,S=W/1080,D=devicePixelRatio||1; const cv=document.getElementById('c'); cv.width=W*D; cv.height=H*D; const g=cv.getContext('2d');
+const INK=[29,26,23], RED=[206,48,34], PAPER='#F4EFE4';
+// ---------- the one path: [x,y] points, smoothed; 'K' marks begin/end of parts ----------
+const pts=[], mark={}; const add=(...a)=>a.forEach(p=>pts.push(p)); const M=n=>mark[n]=pts.length-1;
+// 1 · seat, slumped back with the knot
+add([-260,1130],[-60,1122],[160,1128],[300,1130],[366,1108],[372,1050],[352,985]); M('knot0');
+{ const r=mulberry(5), n=64; for(let i=0;i<=n;i++){ const u=i/n,a=-.3+u*TAU*5.6, R=(26+44*Math.sin(Math.PI*Math.min(1,u*1.15+.05)))*(.82+.36*r()); add([346+Math.cos(a)*R*1.05-6*u, 940-22*u+Math.sin(a)*R*.86]); } } M('knot1');
+add([336,850],[346,770],[384,700],[446,648],[500,622],[520,590]); M('head0');
+add([500,548],[508,490],[556,450],[618,450],[660,486],[672,528],[694,560],[676,574],[676,604],[650,632],[606,634],[572,626],[556,650],[540,676]); M('neck');
+add([520,706],[506,760],[520,830],[552,890],[600,905],[668,884],[736,866],[784,862],[800,876]); M('hand');   // arm to the keyboard
+add([790,889],[770,889],[880,889]); add([880,889],[930,740],[942,736],[944,744],[896,889]); add([896,889],[1010,890]); M('desk');
+add([1010,890],[1012,900],[1008,1100],[1008,1300]); add([1008,1300],[900,1304],[790,1302]); M('floor');
+add([770,1300],[774,1276],[740,1258],[700,1246],[686,1210],[690,1120],[700,1040],[684,1004],[640,990],[560,990],[490,984],[440,1000],[412,1046],[424,1090],[500,1096],[592,1088],[616,1120],[610,1200],[606,1270],[600,1298]); add([600,1298],[520,1304],[420,1310]); M('leg');
+// 2 · the thread runs down and its loops open
+{ const n=90; for(let i=1;i<=n;i++){ const u=i/n, a=TAU*5.2*Math.pow(u,.86), R=88*Math.pow(1-u,1.15)+5; add([318-70*Math.sin(u*Math.PI*.8)+R*Math.sin(-a)*1.05, 1330+1330*Math.pow(u,1.12)+R*(1-Math.cos(a))]); } }
+add([300,2850],[330,3000],[420,3064]); M('loops');
+// 3 · standing figure, arms raised: one closed outline
+add([510,3068],[546,3050],[562,3010],[562,2880],[548,2740],[544,2640],[552,2530],[528,2450],[532,2390],[548,2330],[552,2250],[534,2170]); M('side');
+add([498,2060],[480,1950],[492,1840],[540,1730],[592,1652],[616,1612],[640,1596]);
+add([648,1622],[636,1670],[590,1760],[546,1860],[542,1950],[570,2030],[606,2060],[622,2044],[618,2016]); M('h2');
+add([586,1986],[574,1936],[592,1886],[640,1864],[688,1886],[706,1936],[694,1986],[662,2016],[658,2044],[674,2060]);
+add([710,2030],[738,1950],[734,1860],[690,1760],[646,1672],[636,1622],[644,1596]); add([644,1596],[666,1614],[692,1656],[740,1730],[788,1840],[800,1950],[782,2060],[750,2170]);
+add([728,2250],[732,2330],[748,2390],[752,2450],[728,2530],[736,2640],[732,2740],[718,2880],[718,3010],[734,3050],[776,3066]); M('foot2');
+add([776,3066],[740,3076],[680,3072],[662,3050],[666,2960],[662,2840],[666,2740],[656,2630],[640,2560]); add([640,2560],[624,2630],[614,2740],[618,2840],[614,2960],[618,3050],[600,3072]);
+add([600,3072],[740,3078],[960,3072],[1200,3078],[1500,3072]); M('end');
+// centripetal-ish Catmull-Rom; a repeated point is a sharp corner
+const P=[], idx=[]; for(let i=0;i<pts.length-1;i++){ idx[i]=P.length; const b=pts[i],c=pts[i+1]; const L=Math.hypot(c[0]-b[0],c[1]-b[1]); if(L<.01) continue;
+ const same=(p,q)=>!p||Math.hypot(p[0]-q[0],p[1]-q[1])<.01; const a=same(pts[i-1],b)?b:pts[i-1], d=same(pts[i+2],c)?c:pts[i+2];
+ const tg=(p,q,m,l1,l2)=>{ const k=L/(l1+l2||1); return [(q[0]-p[0])*k,(q[1]-p[1])*k]; };
+ const la=Math.hypot(b[0]-a[0],b[1]-a[1]), ld=Math.hypot(d[0]-c[0],d[1]-c[1]); const m0=tg(a,c,b,la,L), m1=tg(b,d,c,L,ld);
+ const n=Math.max(2,Math.ceil(L/3.2)); for(let k=0;k<n;k++){ const u=k/n,u2=u*u,u3=u2*u; P.push([0,1].map(j=>(2*u3-3*u2+1)*b[j]+(u3-2*u2+u)*m0[j]+(3*u2-2*u3)*c[j]+(u3-u2)*m1[j])); } }
+idx[pts.length-1]=P.length; P.push(pts.at(-1)); const N=P.length, I=n=>idx[mark[n]];
+// ---------- time per point: windows between marks, slower on turns ----------
+const keys=[[0,0],[I('knot0'),.75],[I('knot1'),2.15],[I('head0'),2.75],[I('neck'),3.5],[I('hand'),4.05],[I('desk'),4.6],[I('floor'),5.0],[I('leg'),6.0],[I('loops'),7.45],[I('h2'),8.35],[I('foot2'),9.3],[N-1,10.1]];
+const cost=new Float64Array(N); for(let i=1;i<N;i++){ const a=P[Math.max(0,i-3)],b=P[i],c=P[Math.min(N-1,i+3)]; const t1=Math.atan2(b[1]-a[1],b[0]-a[0]),t2=Math.atan2(c[1]-b[1],c[0]-b[0]); let d=Math.abs(t2-t1); if(d>Math.PI) d=TAU-d; cost[i]=Math.hypot(b[0]-P[i-1][0],b[1]-P[i-1][1])*(1+.9*Math.min(1.6,d)); }
+const TM=new Float64Array(N); { const cum=new Float64Array(N); for(let i=1;i<N;i++) cum[i]=cum[i-1]+cost[i]; const f=track(keys.map(([i,t])=>[cum[i],[t]])); for(let i=0;i<N;i++) TM[i]=f(cum[i])[0]; }
+const V=new Float64Array(N); for(let i=0;i<N;i++){ const a=Math.max(0,i-6),b=Math.min(N-1,i+6); let L=0; for(let k=a+1;k<=b;k++) L+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]); V[i]=L/Math.max(.004,TM[b]-TM[a]); }
+const at=t=>{ if(t<=TM[0]) return 0; if(t>=TM[N-1]) return N-1; let a=0,b=N-1; while(b-a>1){const m=a+b>>1; TM[m]<=t?a=m:b=m;} return a+(t-TM[a])/(TM[b]-TM[a]||1); };
+const pos=f=>{ const i=Math.floor(f),u=f-i,a=P[i],b=P[Math.min(N-1,i+1)]; return [lerp(a[0],b[0],u),lerp(a[1],b[1],u)]; };
+const K0=I('knot0')-6,K1=I('knot1')+10,B0=I('loops'),B1=I('foot2');
+// the standing figure bends sideways: the exercise itself
+const sway=t=>.30*Math.sin((t-9.35)*TAU/2.65)*ss(seg(t,9.35,10.0));
+function warp(i,t){ let [x,y]=P[i]; if(i>=K0&&i<=K1){ const pulse=t<6.3?Math.pow(.5+.5*Math.cos(TAU*(t-2.3)/1.05),4)*seg(t,2.15,2.35)*(1-seg(t,5.8,6.3)):0; x=346+(x-346)*(1+.13*pulse); y=928+(y-928)*(1+.13*pulse); const e=eio(seg(t,6.1,7.05)); if(e>0){ const q=clamp((i-K0)/(K1-K0)); x=lerp(x,352-16*q-14*Math.sin(Math.PI*q),e); y=lerp(y,985-135*q,e); } }
+ if(i>B0&&i<B1){ const s=sway(t); if(s&&y<2480){ const n=10,L=2480-y; let px=640,py=2480; const an=l=>s*ss(l/620); for(let k=0;k<n;k++){ const a=an((k+.5)/n*L); px+=Math.sin(a)*L/n; py-=Math.cos(a)*L/n; } const a=an(L); return [px+(x-640)*Math.cos(a),py+(x-640)*Math.sin(a)]; } }
+ return [x,y]; }
+// ---------- camera: centre x,y, zoom ----------
+const cam=track([[0,[250,1010,1.75]],[.8,[340,985,1.72]],[2.2,[372,925,1.62]],[3.2,[520,770,1.22]],[4.6,[560,960,.96]],[6.0,[560,985,.95]],[6.7,[470,1520,.95]],[7.4,[480,2440,.92]],[8.3,[620,2330,.90]],[9.4,[640,2370,.86]],[12,[640,2370,.86]]]);
+const CY=.44;
+// ---------- paper ----------
+const tile=document.createElement('canvas'); tile.width=tile.height=1024; { const c=tile.getContext('2d'),r=mulberry(9),im=c.createImageData(1024,1024); for(let i=0;i<1024*1024;i++){ const v=r()<.5?90:255; im.data[i*4]=v*.9; im.data[i*4+1]=v*.84; im.data[i*4+2]=v*.72; im.data[i*4+3]=r()*13; } c.putImageData(im,0,0);
+ for(let k=0;k<150;k++){ c.strokeStyle=`rgba(120,98,66,${.03+.05*r()})`; c.lineWidth=.6+r(); const x=r()*1024,y=r()*1024,a=r()*TAU,l=20+60*r(); c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+Math.cos(a)*l*.5+8*r(),y+Math.sin(a)*l*.5+8*r(),x+Math.cos(a)*l,y+Math.sin(a)*l); c.stroke(); } }
+const cap=[[.45,2.5,['Belingiz ogʻriyaptimi?']],[2.7,6.35,['Koʻp oʻtirish bel mushaklarini','zoʻriqtirishi mumkin.']],[6.6,9.85,['Toʻgʻri mashqlar esa ogʻriqni','kamaytirishga yordam beradi.']]];
+function written(lines,t,a,b,y,size,col='29,26,23',wt=600){ lines=lines.map(l=>l.replace(/ʻ/g,'‘')); // Caveat has no U+02BB; U+2018 has the same shape
+ if(t<a||t>b) return; const out=1-seg(t,b-.4,b), n=lines.join('').length, dur=.25+n*.017; let done=0; g.save(); g.scale(S,S); g.font=`${wt} ${size}px Cav`; g.textAlign='left'; g.textBaseline='alphabetic';
+ lines.forEach((l,i)=>{ const w=g.measureText(l).width,x=540-w/2,yy=y+i*size*1.08; const p=clamp(((t-a)/dur*n-done)/l.length); done+=l.length; if(p<=0) return; g.save(); g.beginPath(); g.rect(x-30,yy-size*1.1,(w+40)*p+(p>=1?40:0),size*1.6); g.clip(); g.globalAlpha=out;
+  g.lineJoin='round'; g.strokeStyle='rgba(244,239,228,.9)'; g.lineWidth=22; g.strokeText(l,x,yy); g.fillStyle=`rgba(${col},.92)`; g.fillText(l,x,yy); g.restore(); }); g.restore(); }
+window.DUR=13.5;
+window.EV=[...Array.from({length:240},(_,k)=>{const t=k*.05,f=at(t),i=Math.floor(f);return {t,type:'pen',v:t<10.1?Math.round(V[i]):0,x:Math.round(P[i][0])}})];
+window.TEXTS=t=>{const o=[];cap.forEach(([a,b,l],i)=>{if(t>=a&&t<b)o.push({id:'cap'+i,text:l.join(' '),x0:100*S,y0:1500*S,x1:980*S,y1:1680*S})}); if(t>9.95)o.push({id:'brand',text:'Habibullo Shams klinikasi +998 93 963 10 95',x0:100*S,y0:1450*S,x1:980*S,y1:1690*S}); return o;};
+window.render=t=>{ const [cx,cy,z]=cam(t); const zz=z*S; g.setTransform(D,0,0,D,0,0); g.fillStyle=PAPER; g.fillRect(0,0,W,H);
+ g.save(); g.translate(W/2-cx*zz,H*CY-cy*zz); g.scale(zz,zz); g.save(); g.scale(.8,.8); g.fillStyle=g.createPattern(tile,'repeat'); g.fillRect((cx-W)/.8,(cy-H*1.2)/.8,W*2.4/.8/S,H*2.6/.8/S); g.restore();
+ const f=at(t), n=Math.floor(f); const base=7.4/Math.pow(z,.55); g.lineCap='round';
+ let prev=warp(0,t); for(let i=1;i<=n;i++){ const q=warp(i,t); const v=V[i], pr=.74+.62*Math.exp(-v/650), w=base*pr*(1+.16*(vnoise(i*.09)-.5)); const k=clamp(Math.min(i-K0,K1-i)/14); const heat=k*(1-ss(seg(t,6.4,7.1)));
+  g.strokeStyle=`rgb(${INK.map((c,j)=>Math.round(lerp(c,RED[j],heat))).join()})`; g.lineWidth=w*(1+.12*k); g.beginPath(); g.moveTo(...prev); g.lineTo(...q); g.stroke(); prev=q; }
+ if(t<10.1){ const [x,y]=pos(f), r=60/z; g.save(); g.translate(x,y); g.rotate(.62); const gr=g.createLinearGradient(0,0,r*7,0); gr.addColorStop(0,'rgba(70,52,34,.30)'); gr.addColorStop(1,'rgba(70,52,34,0)'); g.filter=`blur(${5*S}px)`; g.fillStyle=gr; g.beginPath(); g.moveTo(0,-2); g.lineTo(r*7,-r*.55); g.lineTo(r*7,r*.55); g.lineTo(0,2); g.fill(); g.restore(); }
+ g.restore();
+ const vg=g.createRadialGradient(W/2,H*.46,H*.3,W/2,H*.5,H*.72); vg.addColorStop(0,'rgba(120,90,50,0)'); vg.addColorStop(1,'rgba(120,90,50,.17)'); g.fillStyle=vg; g.fillRect(0,0,W,H);
+ cap.forEach(([a,b,l])=>written(l,t,a,b,l.length>1?1580:1615,84)); written(['Habibullo Shams klinikasi'],t,9.95,99,1610,100,'29,26,23',700); written(['+998 93 963 10 95'],t,10.35,99,1715,84,'29,26,23',700); };
+await document.fonts.load('600 80px Cav','oʻgʻ'); await document.fonts.load('700 80px Cav'); window.render(0); window.READY=true;
+</script></body></html>
