@@ -88,12 +88,13 @@ async function build(){
   [38.9,0,cy(2)-.32,5.3],[41.9,0,cy(2)-.3,4.7],[44.3,0,8.1,18.4],[45.3,0,8.3,18.5],[47.4,0,22.35,17.8],[52.6,0,22.4,17.3]];
  upd.a=async t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],u=eio(seg(t,a[0],b[0])),l=(k)=>lerp(a[k],b[k],u);const h=Math.exp(lerp(Math.log(a[3]),Math.log(b[3]),u));
   cam.position.set(l(1)+.03*Math.sin(t*.7),l(2)+.03*Math.sin(t*.9),dist(h));cam.lookAt(l(1),l(2),0);
+  if(COVER){cam.position.set(0,19.45,dist(25.6));cam.lookAt(0,19.45,0)}
   for(const w of wins){const on=t>20?1:eo(seg(t,order[w.k]*B,order[w.k]*B+.45)),fl=1+.05*Math.sin(7.3*t+w.c)*Math.sin(3.1*t+w.r);w.m.material.color.setRGB(lerp(.02,1,on),lerp(.03,1,on),lerp(.09,1,on));w.g.material.opacity=.3*on*fl;
    // only decode the clips the lens can see
-   const vh=h/2+2.2,vw=h*W/H/2+1.4;if(on>.01&&Math.abs(cx(w.c)-cam.position.x)<vw&&Math.abs(cy(w.r)-cam.position.y)<vh)await clips[w.k].set(t,t0[w.k]);
+   const vh=COVER?99:h/2+2.2,vw=h*W/H/2+1.4;if(on>.01&&Math.abs(cx(w.c)-cam.position.x)<vw&&Math.abs(cy(w.r)-cam.position.y)<vh)await clips[w.k].set(t,t0[w.k]);
    if(w.p){const s=t0[w.k]+(w.k==='w5'?.45:.25),u=t>s+30?1:seg(t,s,s+.55),q=back(u);const late=t>42&&w.k!=='w5';w.p.visible=u>0&&!late;w.p.scale.set(Math.max(.001,q),1,1);if(w.k==='w5')op(w.p,u?1-seg(t,42.2,42.8):0)}}
   const A=seg(t,1.75,2.5),A2=seg(t,2.4,2.95),off=t<10?1-seg(t,5,5.5):0;op(t1,A*off);t1.scale.setScalar(.85+.15*back(A));op(t2,A2>0?off:0);t2.scale.set(Math.max(.001,back(A2)),1,1);
-  const E=(g,a,d=.6)=>{const u=seg(t,a,a+d);op(g,u);g.scale.setScalar(.8+.2*back(u))};const fin=t>40;for(const g of[e1,e2,e3])g.visible=false;if(fin){E(e1,46.4);E(e2,46.85);E(e3,47.6)}
+  const E=(g,a,d=.6)=>{const u=seg(t,a,a+d);op(g,u);g.scale.setScalar(.8+.2*back(u))};const fin=t>40;for(const g of[e1,e2,e3])g.visible=false;if(fin){E(e1,46.4);E(e2,46.85);E(e3,47.6);if(COVER)e3.visible=false}
   lg.material.opacity=fin?seg(t,45.9,46.8):0;lg.visible=fin;
   for(const f of fw){const u=t-f.t,on=u>=0&&u<1.9;f.m.visible=on;f.f.visible=on;if(!on)continue;const r=3.0*(1-Math.exp(-u*3.2));f.d.forEach(([a,b],j)=>{f.p[j*3]=f.x+a*r;f.p[j*3+1]=f.y+b*r-.5*u*u;f.p[j*3+2]=-1.2});f.g.attributes.position.needsUpdate=true;f.m.material.opacity=(1-u/1.9)**.8;f.m.material.size=.75*(1-.5*u/1.9);f.f.material.opacity=.7*Math.exp(-u*5)}
   sn1(t);return S1};
@@ -137,6 +138,7 @@ async function build(){
 }
 const cuts=[6*B,11*B,15*B];
 // 20 s story cut: [story start, film start, lens shift in px]; content is drawn at 85 % to stay clear of the app's top and bottom bars
+const COVER=new URLSearchParams(location.search).has('cover'); // still for the video cover; title and logo sit inside the 3:4 grid crop
 const STORY=new URLSearchParams(location.search).has('story'),SEG=[[0,0,-60],[5.2,18.2,115],[7.8,28.6,60],[13,44.2,60]],ZM=.85;
 window.renderT=async t=>{const st=t;let sg;if(STORY){sg=SEG.filter(s=>t>=s[0]-1e-6).pop();t=t-sg[0]+sg[1]+1e-6;cam.zoom=ZM;cam.setViewOffset(W,H,0,sg[2],W,H)}const S=await(t<cuts[0]?upd.a:t<cuts[1]?upd.b:t<cuts[2]?upd.c:upd.a)(t);cam.updateMatrixWorld();
  const f=fr.find(q=>q.S===S);f.g.position.copy(cam.position).add(new T.Vector3(0,0,-10).applyQuaternion(cam.quaternion));f.g.quaternion.copy(cam.quaternion);let c=0;const ct=STORY?st:t;for(const k of STORY?SEG.slice(1).map(s=>s[0]):cuts)c=Math.max(c,ct<k?eio(seg(ct,k-.42,k-.04)):1-eio(seg(ct,k+.06,k+.55)));if(STORY){f.g.scale.setScalar(1/ZM);f.g.position.add(new T.Vector3(0,-sg[2]/H*20*Math.tan(FOV*Math.PI/360)/ZM,0).applyQuaternion(cam.quaternion))}
