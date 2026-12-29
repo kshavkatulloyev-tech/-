@@ -71,6 +71,26 @@ use=[('w0',0,5,.8),('w1',5.3,2.1,.5),('w2',8,2.4,.5),('w3',10.6,2.4,.5),('w4',13
 for k,t,d,g in use:
     c,ss,D=C[k];r=sp.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(min(d,D)),'-i',glob.glob(f'{CL}/{c}*.mp4')[0],'-ac','1','-ar',str(SR),'-af','highpass=f=160,lowpass=f=7000','-f','f32le','-'],capture_output=True,check=True).stdout
     x=np.frombuffer(r,np.float32).copy();x=np.clip(x*(.1/max(1e-4,np.sqrt((x**2).mean()))),-.5,.5);n=int(.25*SR);x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n);add(rm,x,t,.17*g,0)
+if os.environ.get('STORY'):   # 20 s cut: whole bars of the same score, foley placed again on the new cuts
+    SEG=[(0,0,5.2),(5.2,18.2,2.6),(7.8,28.6,5.2),(13,44.2,7)];DUR=20.0;M=int(DUR*SR);k=int(.05*SR)
+    def cut(x):
+        y=np.zeros((M,2),np.float32)
+        for a,f,d in SEG:
+            i,j,n=int(a*SR),int(f*SR),int(d*SR);p=k if a else 0;q=x[j-p:j+n].copy()
+            if p:q[:p]*=np.linspace(0,1,p)[:,None]
+            q=q[:M-(i-p)];
+            if a+d<DUR:q[-k:]*=np.linspace(1,0,k)[:,None]
+            y[i-p:i-p+len(q)]+=q
+        return y
+    mus,rm=cut(mus),cut(rm);N=M;fx=np.zeros((N,2),np.float32);wb=w[:N];fx+=(wb*np.interp(np.arange(N)/SR,[0,4.8,5.2,12.9,13.4,19.5,20],[1,1,.1,.1,1,1,0])*.05)[:,None]
+    for x in(.5,.75,1,1.125,1.25,1.375,1.5,1.625):F(light(),x*B,.05,(x-1)*.6);F(pp,x*B,.16)
+    F(s2,1.75,.22);F(paper(.5),2.4,.3)
+    for c in(5.2,7.8,13):F(sw,c-.45,.34);F(paper(.6),c-.4,.5);F(thump(1,95),c-.03,.28);F(paper(.5),c+.08,.35)
+    for j in range(7):F(thump(1,150),8.35+j*.1,.05+.01*j);F(paper(.12),8.35+j*.1,.12)
+    F(thump(1,70),9.1,.5);F(ch,9.1,.5);F(s2,9.2,.45)
+    for i,t in enumerate((9.75,11.05)):F(whoosh(.7),t-.4,.22,(-1)**i*.3);F(s1,t+.35,.2);F(thump(1,120),t+.4,.12)
+    F(ch,15,.4);F(s1,15.25,.35);F(paper(.5),16.4,.3)
+    for x,p in((17.35,-.5),(17.6,.5),(17.95,-.6),(18.2,.6),(18.6,-.3),(18.95,.4)):F(lp(thump(1,60),900),x*B-31.2,.24,p)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 mus*=10**((-19-rms(mus))/20);print('music',rms(mus),'fx',rms(fx),'room',rms(rm))
 mix=mus+fx*.75+rm;mix*=np.minimum(1,(DUR-np.arange(N)/SR)/.9)[:,None]
