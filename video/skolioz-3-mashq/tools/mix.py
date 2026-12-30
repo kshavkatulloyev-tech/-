@@ -46,5 +46,9 @@ w=int(.25*SR); lv=np.sqrt(np.convolve(voice**2,np.ones(w)/w,'same')); on=(lv>.01
 voice/=np.sqrt((voice[np.abs(voice)>.01]**2).mean())/.16
 for nm,m in(('mix',1),('mix-musiqasiz',0)):
     x=voice+fx*.8+mus*m*1.15
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9,aresample=44100','-ac','2','-c:a','aac','-b:a','192k',f'{H}/public/audio/{nm}.m4a'],input=x.astype(np.float32).tobytes(),check=True)
+    raw=x.astype(np.float32).tobytes(); G=0
+    for _ in range(3):  # -14 LUFS га етгунча ўлчаб мослаймиз
+        e=subprocess.run(['ffmpeg','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'volume={G}dB,alimiter=limit=0.82:attack=4:release=60:level=false,aformat=channel_layouts=stereo,ebur128','-f','null','-'],input=raw,capture_output=True).stderr.decode()
+        G+=-14-float(e.rsplit('I:',1)[1].split('LUFS')[0])
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'volume={G}dB,alimiter=limit=0.82:attack=4:release=60:level=false','-ac','2','-c:a','aac','-b:a','192k',f'{H}/public/audio/{nm}.m4a'],input=x.astype(np.float32).tobytes(),check=True)
 r=lambda x:20*np.log10(np.sqrt((x**2).mean())); print('voice',r(voice),'mus',r(mus),'fx',r(fx))

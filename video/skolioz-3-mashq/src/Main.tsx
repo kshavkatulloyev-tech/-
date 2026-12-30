@@ -24,11 +24,11 @@ const look = (t: number): Look => {
   const base = { ...scan, glowColor: '#22d96b', bodyAlpha: 1, ribs: 1, shorts: 1, axis: 0, wall: 0, t, arrow: 0, glow: [0, 0, 0, 0] as Look['glow'] };
   if (k === 0) {
     const g = E(t, T(3.75), T(4.75));
-    return { ...base, solved: stand(mix(0.35, 1, g), mix(1, 0.28, g)), good: g, axis: 1, glow: [0.55 * g, 0, 0, 0], cam: { az: kf(t, [0, 3.5, 5.6], [166, 184, 178]), el: 4, dist: kf(t, [0, 3.6, 5.6], [2.55, 2.25, 2.4]), target: [0, 1.22, 0], fov: 32, shiftY: -150 } };
+    return { ...base, solved: stand(mix(0.35, 1, g), mix(1, 0.28, g)), good: g, axis: 1 - E(t, b - 0.35, b - 0.12), glow: [0.55 * g, 0, 0, 0], cam: { az: kf(t, [0, 3.5, 5.6], [166, 184, 178]), el: 4, dist: kf(t, [0, 3.6, 5.6], [2.55, 2.25, 2.4]), target: [0, 1.22, 0], fov: 32, shiftY: -195 } };
   }
   if (k === 1) {
     const u = E(t, T(7.9), T(9.4)), br = u * (0.5 + 0.5 * Math.cos((t - T(9.4)) * 1.9)), p = u < 1 ? u : 0.88 + 0.12 * br;
-    return { ...base, solved: stand(p, mix(0.62, 0.3, u)), good: u, glow: [E(t, T(8.4), T(10)) * 0.8, 0, 0, 0], wall: E(t, a, a + 0.7) * (1 - out), arrow: E(t, T(8.2), T(8.6)) * (1 - E(t, b - 0.6, b - 0.3)), cam: { az: kf(t, [a, T(7.8), T(11.6), b], [58, 72, 158, 168]), el: 7, dist: kf(t, [a, T(8), T(11)], [5.3, 5.0, 4.7]), target: [0, 0.93, 0], fov: 32, shiftY: -185 } };
+    return { ...base, solved: stand(p, mix(0.62, 0.3, u)), good: u, glow: [E(t, T(8.4), T(10)) * 0.8, 0, 0, 0], wall: E(t, a, a + 0.7) * (1 - out), arrow: E(t, T(8.2), T(8.6)) * (1 - E(t, T(9.3), T(9.64))), cam: { az: kf(t, [a, T(7.8), T(11.6), b], [58, 72, 158, 168]), el: 7, dist: kf(t, [a, T(8), T(11)], [5.3, 5.0, 4.7]), target: [0, 0.93, 0], fov: 32, shiftY: -185 } };
   }
   if (k === 2) {
     const r = E(t, T(15.1), T(16.5)) - E(t, T(17.7), T(18.5)), l = E(t, T(18.5), T(19.5));
@@ -47,7 +47,7 @@ const usePop = (at: number) => { const f = useCurrentFrame(); return spring({ fr
 
 const Pill: React.FC<{ at: number; bg: string; size?: number; children: React.ReactNode }> = ({ at, bg, size = 47, children }) => {
   const p = usePop(at); if (p <= 0.001) return null;
-  return <div style={{ ...Txt, fontWeight: 700, fontSize: size, lineHeight: 1.12, background: bg, borderRadius: 34, padding: '19px 34px 21px', opacity: Math.min(1, p * 1.6), transform: `translateX(${(1 - p) * -70}px) scale(${0.86 + 0.14 * p})`, transformOrigin: 'left center', width: 'fit-content', boxShadow: '0 12px 34px rgba(0,0,10,.45)' }}>{children}</div>;
+  return <div style={{ ...Txt, fontWeight: 700, fontSize: size, lineHeight: 1.12, whiteSpace: 'pre-line', background: bg, borderRadius: 34, padding: '19px 34px 21px', opacity: Math.min(1, p * 1.6), transform: `translateX(${(1 - p) * -70}px) scale(${0.86 + 0.14 * p})`, transformOrigin: 'left center', width: 'fit-content', boxShadow: '0 12px 34px rgba(0,0,10,.45)' }}>{children}</div>;
 };
 // marker-underline-title картаси: сўздан кейин ~10 кадрда бир ҳаракатда чизилади
 const Marker: React.FC<{ at: number; w: number; color: string }> = ({ at, w, color }) => {
@@ -74,7 +74,7 @@ type Ex = { i: number; name: string; steps: [number, string][]; counts: [number,
 const EX: Ex[] = [
   { i: 1, name: 'DEVORDA CHOʻZILISH', steps: [[T(6.2), 'Devorga suyanib, tik turing'], [T(7.84), 'Boshingizni yuqoriga choʻzing']], counts: [[T(9.64), 10, 'soniya'], [T(10.52), 10, 'marta']], res: [T(11.48), 'Qomat tiklanadi'] },
   { i: 2, name: 'QOʻL-OYOQ CHOʻZISH', steps: [[T(13.88), 'Toʻrt oyoqlab turing'], [T(15.04), 'Qarama-qarshi qoʻl va oyoqni choʻzing']], counts: [[T(17.8), 10, 'martadan\nhar tomonga']], res: [T(19.2), 'Orqa mushaklar kuchayadi'] },
-  { i: 3, name: 'YONBOSH PLANKA', steps: [[T(23.12), 'Tirsakka tayaning'], [T(24.16), 'Tosni koʻtaring']], counts: [[T(25.24), 15, 'soniya'], [T(26.32), 3, 'marta']], res: [T(27.24), 'Yon mushaklar umurtqani ushlab turadi'] },
+  { i: 3, name: 'YONBOSH PLANKA', steps: [[T(23.12), 'Tirsakka tayaning'], [T(24.16), 'Tosni koʻtaring']], counts: [[T(25.24), 15, 'soniya'], [T(26.32), 3, 'marta']], res: [T(27.24), 'Yon mushaklar umurtqani\nushlab turadi'] },
 ];
 const Exercise: React.FC<{ e: Ex }> = ({ e }) => {
   const t = useCurrentFrame() / FPS, a = S[e.i], b = S[e.i + 1]; const p = usePop(a + 0.2), q = usePop(a + 0.42);
@@ -109,8 +109,8 @@ const Hook: React.FC = () => {
       <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 36, color: '#5A6785', marginBottom: 10 }}>Koʻp beriladigan savol</div>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 66, lineHeight: 1.1, color: '#0C1A3A', letterSpacing: '-0.02em' }}>Skoliozda uyda qaysi mashqlarni qilsa boʻladi?</div>
     </div>
-    <div style={{ opacity: 1 - g }}><Reticle at={0.9} x={300} y={800} w={400} h={470} color="#FF3355" label="Skolioz" /></div>
-    {p > 0.001 && <div style={{ position: 'absolute', left: 0, right: 0, top: 1370, display: 'flex', justifyContent: 'center' }}><div style={{ ...Txt, position: 'relative', fontWeight: 900, fontSize: 142, letterSpacing: '-0.035em', lineHeight: 1, whiteSpace: 'nowrap', opacity: Math.min(1, p * 1.4), transform: `scale(${1.25 - 0.25 * p})`, textShadow: '0 8px 40px rgba(0,5,25,.85)' }}>3 TA MASHQ<Marker at={T(3.28) + 0.55} w={790} color={GOLD} /></div></div>}
+    <div style={{ opacity: 1 - g }}><Reticle at={0.9} x={300} y={845} w={400} h={470} color="#FF3355" label="Skolioz" /></div>
+    {p > 0.001 && <div style={{ position: 'absolute', left: 0, right: 0, top: 1430, display: 'flex', justifyContent: 'center' }}><div style={{ ...Txt, position: 'relative', fontWeight: 900, fontSize: 142, letterSpacing: '-0.035em', lineHeight: 1, whiteSpace: 'nowrap', opacity: Math.min(1, p * 1.4), transform: `scale(${1.25 - 0.25 * p})`, textShadow: '0 8px 40px rgba(0,5,25,.85)' }}>3 TA MASHQ<Marker at={T(3.28) + 0.55} w={790} color={GOLD} /></div></div>}
   </AbsoluteFill>;
 };
 const End: React.FC = () => {
