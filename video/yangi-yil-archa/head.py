@@ -13,7 +13,7 @@ for f in glob.glob('heads/*_full.png'):
     up=(Y<=cy)&(np.abs(X-cx)<rx+np.clip(cy-Y,0,None)*.12)
     if n[0]=='g' and len(n)>1:
         dx,rf,rt={'g0':(-25,1.27,372),'g1':(30,1.25,430),'g2':(18,1.27,425),'g3':(-28,1.27,400),'g7':(-14,1.3,385),'g8':(5,1.3,430),'g9':(18,1.3,430)}[n]; ex=((np.abs(X-cx-dx)/(hw*rf))**2.1); up=(Y<=cy)&((ex+(np.abs(cy-Y)/rt)**2.1)<1); low=(Y>=cy)&((ex+(np.abs(Y-cy)/ry)**2.1)<1); a=np.maximum(a,(up|low)*1.)
-    lo,hi={'i':(9,1.13),'c':(1.2,1.12),'p':(1.22,1.12),'j':(9,1.2),'h':(1.2,1.2)}.get(n,(9,9)); sd=(X>cx-hw*lo)&(X<cx+hw*hi); up=up&sd; low=low&sd
+    lo,hi={'i':(9,1.12),'c':(1.2,1.12),'p':(1.22,1.12),'j':(9,1.2),'h':(1.2,1.2)}.get(n,(9,9)); sd=(X>cx-hw*lo)&(X<cx+hw*hi); up=up&sd; low=low&sd
     m=np.minimum(a,cv2.GaussianBlur((low|up).astype('f'),(0,0),2))
     # keep the main blob
     k,lab,st,_=cv2.connectedComponentsWithStats((m>.4).astype('uint8')); b=1+np.argmax(st[1:,4]); m*=cv2.dilate((lab==b).astype('uint8'),np.ones((5,5)))
@@ -21,6 +21,8 @@ for f in glob.glob('heads/*_full.png'):
     k1=cv2.getStructuringElement(2,(17,17)); k2=cv2.getStructuringElement(2,(35,35))
     r2=cv2.GaussianBlur(cv2.dilate(m,k2),(0,0),2); r1=cv2.GaussianBlur(cv2.dilate(m,k1),(0,0),2)
     c=im[...,:3]
+    if n=='e':  # backlit, hazy photo: restore contrast
+        lo_,hi_=np.percentile(c[a>.9],[2,99]); c=np.clip((c-lo_*.85)/(hi_-lo_*.85),0,1)**1.05*235
     # even out exposure
     face=m*0; cv2.fillConvexPoly(face,cv2.convexHull(P.astype('int32')),1.); L=(c.mean(2)*face).sum()/face.sum(); g=np.clip(165/L,.8,1.35); c=255*(np.clip(c/255,0,1)**(1/g**.8))
     gy=c.mean(2,keepdims=True); c=np.clip(gy+(c-gy)*1.14,0,255)*np.array([.97,1.,1.03])

@@ -1,6 +1,6 @@
-<!doctype html><body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><script type="importmap">{"imports":{"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm":"./ot.js","three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
-import * as T from 'three'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import * as T from 'three'; import {TTFLoader} from 'three/addons/loaders/TTFLoader.js';import {Font} from 'three/addons/loaders/FontLoader.js';import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const Q=new URLSearchParams(location.search),W=+Q.get('w')||1080,H=W*16/9,TAU=Math.PI*2;
 let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647},rr=(a,b)=>a+(b-a)*R();
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);
@@ -79,9 +79,22 @@ const snow=new T.Mesh(new T.SphereGeometry(9,64,32),new T.MeshStandardMaterial({
 // snow + bokeh, all periodic
 const FL=[];for(let i=0;i<230;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:glow,transparent:true,depthWrite:false,opacity:rr(.55,1)}));const z=rr(-5,9);sp.scale.setScalar(rr(.05,.13));S.add(sp);FL.push([sp,rr(-3.4,3.4),R(),z,rr(.1,.35),R()*TAU,1+Math.floor(R()*2)+(z>3?1:0)])}
 const BK=[];for(let i=0;i<34;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:disc,color:['#ffcf7a','#7fb2ff','#ff9b5c','#9fe0ff'][i%4],blending:T.AdditiveBlending,transparent:true,depthWrite:false}));sp.position.set(rr(-5,5),rr(-1.5,8),-6);sp.scale.setScalar(rr(.3,.95));S.add(sp);BK.push([sp,R()*TAU,1+Math.floor(R()*4)])}
-window.draw=u=>{ // u in [0,1): one seamless turn
+// 3D lettering
+const sweep={value:0},LT=[];const SETS={lotin:['Yangi yilingiz bilan!','HABIBULLO SHAMS','JAMOASI'],kirill:['Янги йилингиз билан!','ҲАБИБУЛЛО ШАМС','ЖАМОАСИ']}[Q.get('t')||'lotin'];
+const ttf=async f=>new Font(await new TTFLoader().loadAsync(f));const F1=await ttf('fonts/Lobster.ttf'),F2=await ttf('fonts/Montserrat.ttf');
+const shine=(m,k)=>{m.onBeforeCompile=o=>{o.uniforms.uS=sweep;o.vertexShader=o.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+ o.fragmentShader=o.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform float uS;').replace('#include <opaque_fragment>',`float sx=vW.x+vW.y*.4-uS;outgoingLight+=vec3(1.,.95,.8)*exp(-sx*sx*34.)*${k};\n#include <opaque_fragment>`)};return m};
+function line(txt,font,size,maxW,x0,y0,z0,front,side,back,wave){const adv=[...txt].map(c=>(font.data.glyphs[c]||font.data.glyphs['?']).ha*size/font.data.resolution);let W0=adv.reduce((a,b)=>a+b,0);const k=Math.min(1,maxW/W0);const g=new T.Group();g.position.set(x0,y0,z0);g.scale.setScalar(k);S.add(g);let x=-W0/2;
+ [...txt].forEach((c,i)=>{if(c!==' '){if(!font.data.glyphs[c])console.error('no glyph '+c);const o={font,size,curveSegments:10,bevelEnabled:true,bevelSegments:4},p=new T.Group();p.position.x=x+adv[i]/2;
+  const a=new T.Mesh(new TextGeometry(c,{...o,depth:size*.2,bevelSize:size*.018,bevelThickness:size*.035}),[front,side]);const b=new T.Mesh(new TextGeometry(c,{...o,depth:size*.05,bevelSize:size*.12,bevelThickness:size*.03}),back);
+  for(const q of[a,b])q.position.x=-adv[i]/2;b.position.z=-size*.12;a.castShadow=false;p.add(a,b);g.add(p);LT.push([p,i,wave*size])}x+=adv[i]})}
+const gF=shine(new T.MeshStandardMaterial({color:'#ffc233',metalness:.75,roughness:.28,envMapIntensity:2.4,emissive:'#d98200',emissiveIntensity:.62}),.9),gS=new T.MeshStandardMaterial({color:'#c47a12',metalness:.8,roughness:.35,envMapIntensity:1.6}),gB=new T.MeshStandardMaterial({color:'#5a1206',roughness:.6});
+const wF=shine(new T.MeshStandardMaterial({color:'#ffffff',roughness:.3,emissive:'#cfe0ff',emissiveIntensity:.35}),.5),wS=new T.MeshStandardMaterial({color:'#1e55c8',roughness:.35,metalness:.3}),wB=new T.MeshStandardMaterial({color:'#061c5c',roughness:.5});
+line(SETS[0],F1,.62,3.95,0,5.86,1,gF,gS,gB,.05);line(SETS[1],F2,.4,3.5,0,-.3,2.7,wF,wS,wB,.03);line(SETS[2],F2,.25,3,0,-.74,2.8,gF,gS,wB,.03);
+window.draw=u=>{sweep.value=((u*4)%1)*9-4.5;for(const[p,i,w]of LT){p.position.y=w*Math.sin(u*TAU*8-i*.45);p.rotation.y=.2*Math.sin(u*TAU*5-i*.16);p.rotation.x=-.05+.05*Math.sin(u*TAU*8-i*.45)}
+  // u in [0,1): one seamless turn
  tree.rotation.y=u*TAU;star.rotation.y=-u*TAU+.45*Math.sin(u*TAU*3);halo.material.opacity=.5+.15*Math.sin(u*TAU*8);
- for(const o of TO){let a=o.a+u*TAU;a=Math.atan2(Math.sin(a),Math.cos(a));o.p.position.set(Math.sin(a)*o.q,o.y,Math.cos(a)*o.q);o.p.rotation.set(0,a*.42+.1*Math.sin(u*TAU*o.f+o.ph),.05*Math.sin(u*TAU*(o.f+2)+o.ph));o.p.visible=Math.abs(a)<2.3}
+ for(const o of TO){let a=o.a+u*TAU;a=Math.atan2(Math.sin(a),Math.cos(a));const e=T.MathUtils.smoothstep(Math.abs(a),.74,1.12),q=o.q*(1-.6*e);o.p.position.set(Math.sin(a)*q,o.y,Math.cos(a)*q);o.p.scale.setScalar(o.k*(1-.55*e));o.p.rotation.set(0,a*.42+.1*Math.sin(u*TAU*o.f+o.ph),.05*Math.sin(u*TAU*(o.f+2)+o.ph));o.p.visible=Math.abs(a)<1.13}
  for(const[sp,ph,f]of LI){const b=.5+.5*Math.sin(TAU*(u*f*4+ph));sp.scale.setScalar(.1+.15*b);sp.material.opacity=.45+.55*b}
  for(const[sp,x,p,z,am,ph,n]of FL){const v=(p+1-(u*n)%1)%1;sp.position.set(x+am*Math.sin(u*TAU*3+ph),-2.2+v*9.4,z)}
  for(const[sp,ph,f]of BK)sp.material.opacity=.16+.12*Math.sin(u*TAU*f+ph);

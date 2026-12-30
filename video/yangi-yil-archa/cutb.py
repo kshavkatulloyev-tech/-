@@ -6,8 +6,8 @@ A='/home/user/-/assets/photos/'
 G=U+'f60ed175-image.jpg'
 # name: (path, face box or None)
 L={'boss':(A+'doctor-at-desk.jpg',None),'a':(U+'df10f8a4-image.jpg',None),'c':(U+'920435aa-image.jpg',None),'d':(U+'8fec0f60-image.jpg',None),
-'e':(U+'739ca246-image.jpg',None),'f':(U+'58d7a84c-image.jpg',None),'g':(U+'c57dad02-image.jpg',None),'h':(U+'928baeaf-image.jpg',None),
-'i':(U+'d0118c01-image.jpg',0),'j':(U+'d0118c01-image.jpg',1),'k':(U+'442bfa6c-image.jpg',None),'l':(U+'7e954223-image.jpg',None),
+'e':(U+'d09e6223-image.jpg',None),'f':(U+'58d7a84c-image.jpg',None),'g':(U+'c57dad02-image.jpg',None),'h':(U+'928baeaf-image.jpg',None),
+'i':(U+'ed7611bc-image.jpg',None),'j':(U+'d0118c01-image.jpg',1),'k':(U+'442bfa6c-image.jpg',None),'l':(U+'7e954223-image.jpg',None),
 'm':(U+'42915e57-image.jpg',None),'n':(U+'f7aa1edc-image.jpg',None),'o':(U+'2f403f61-image.jpg',None),'p':(U+'d0f23a5f-image.jpg',None),
 'g0':(G,(156,273,90,100)),'g1':(G,(961,241,77,94)),'g2':(G,(885,232,60,76)),'g3':(G,(276,227,63,82)),'g8':(G,(371,235,48,63)),'g9':(G,(755,220,41,48)),'g7':(G,(308,126,34,40))}
 lm=vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path='face_landmarker.task'),num_faces=6,min_face_detection_confidence=.2,min_face_presence_confidence=.2))
