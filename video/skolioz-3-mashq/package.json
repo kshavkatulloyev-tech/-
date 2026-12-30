@@ -1,0 +1,2 @@
+{"name":"skolioz-3-mashq","private":true,"scripts":{"studio":"remotion studio src/index.ts","render":"remotion render src/index.ts Skolioz out/skolioz-3-mashq.mp4"},
+"dependencies":{"remotion":"4.0.553","@remotion/cli":"4.0.553","@remotion/three":"4.0.553","react":"19.2.0","react-dom":"19.2.0","three":"0.178.0","@react-three/fiber":"9.4.0"},"devDependencies":{"typescript":"5.9.3","@types/react":"19.2.0","@types/three":"0.178.0"}}
