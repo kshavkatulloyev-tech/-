@@ -50,12 +50,12 @@ def title(cv,t,a,b,txt,chip=None,sub=None):
         if chip:
             w=D.textlength(chip[0],font=F(32,'Bold'));D.rounded_rectangle([60,yy,60+w+52,yy+58],29,fill=chip[1]);D.text((86,yy+29),chip[0],font=F(32,'Bold'),fill='white',anchor='lm');yy+=78
         for l in txt.split('\n'): D.text((60,yy),l,font=fit(D,l,SF,70,960),fill=(247,242,232),**ST);yy+=88
-        if sub: D.text((62,yy+6),sub,font=F(33,'Medium'),fill=SUB,**ST)
+        if sub: D.text((62,yy+6),sub,font=F(38,'SemiBold'),fill=(255,250,240),**ST)
     layer(cv,al,f)
-def label(cv,t,a,b,txt,pt,X,Y,col):
+def label(cv,t,a,b,txt,pt,X,Y,col,left=False):
     p=sm((t-a)/.4);al=sm((t-a)/.1)*sm((b-t)/.25)
     def f(D,o):
-        f_=F(38);w=D.textlength(txt,font=f_);sx=X+w+16 if X<pt[0] else X-16;sy=Y+22;ex,ey=mix(pt[0],sx,p),mix(pt[1],sy,p)
+        f_=F(38);w=D.textlength(txt,font=f_);sx=X-16 if left else X+w+16;sy=Y+22;ex,ey=mix(pt[0],sx,p),mix(pt[1],sy,p)
         D.line([pt,(ex,ey)],fill=(10,18,26,200),width=8);D.line([pt,(ex,ey)],fill='white',width=4);r=11;D.ellipse([pt[0]-r,pt[1]-r,pt[0]+r,pt[1]+r],fill=col,outline='white',width=3)
         q=int(255*sm(p*2-1));D.text((X,Y),txt,font=f_,fill=(255,252,245,q),stroke_width=5,stroke_fill=(10,18,26,q))
     layer(cv,al,f)
@@ -96,7 +96,7 @@ def frame(n):
         an=knee(t)[2]
         if an:
             label(cv,t,7.2,12.0,'Togʻay',P(an,'hcart',cx,cy,K),70,560,(214,232,240));label(cv,t,9.1,12.0,'Menisk',P(an,'men',cx,cy,K),60,1230,(70,165,205))
-            label(cv,t,15.1,20.8,'Suyak ochilib qolgan',P(an,'cart',cx,cy,K),620,520,RED)
+            label(cv,t,15.1,20.8,'Suyak ochilib qolgan',P(an,'cart',cx,cy,K),650,520,RED,True)
             label(cv,t,22.2,27.3,'Oraliq toraygan',P(an,'gap',cx,cy,K),600,1260,RED);label(cv,t,23.8,27.3,'Oʻsimta',P(an,'spur',cx,cy,K),850,600,RED)
     elif t<38.6:
         k=5956+1650+1400+350;fd=(mix(230,300,s5),mix(430,420,s5),mix(1400,1130,s5),mix(1600,1290,s5))
@@ -125,7 +125,7 @@ def frame(n):
             D.text((540,1365+dy),'t.me/HabibulloShams',font=F(38),fill=(130,190,235),anchor='mm')
         layer(cv,end,ec)
     title(cv,t,-1,4.5,'Tizzangiz\nogʻriydimi?');title(cv,t,4.9,11.9,'Togʻay suyakni asraydi',('SOGʻLOM TIZZA',GRN));title(cv,t,12.2,15.4,'Togʻay yemiriladi',('ARTROZ',RED))
-    title(cv,t,15.7,20.7,'Boshida ogʻrimasligi\nmumkin',('ARTROZ',RED),'Togʻayda ogʻriq sezuvchi nerv yoʻq');title(cv,t,21.0,27.3,'Suyaklar yaqinlashadi',('ARTROZ',RED))
+    title(cv,t,15.7,20.7,'Boshida ogʻrimasligi mumkin',('ARTROZ',RED),'Togʻayda ogʻriq sezuvchi nerv yoʻq');title(cv,t,21.0,27.3,'Suyaklar yaqinlashadi',('ARTROZ',RED))
     title(cv,t,27.7,31.6,'Xavfni nima oshiradi?');title(cv,t,31.9,35.9,'Eʼtibor bering');title(cv,t,36.1,37.9,'Shifokorga\nmurojaat qiling')
     caption(cv,t)
     ImageDraw.Draw(cv).text((60,1858),'3D model: Z-Anatomy / BodyParts3D (DBCLS), CC BY-SA 4.0, oʻzgartirilgan',font=F(20,'Regular'),fill=(120,140,153))
@@ -141,7 +141,7 @@ if __name__=='__main__':
         with ProcessPoolExecutor(4) as ex:
             for z in ex.map(frame,range(N),chunksize=4): P_.stdin.write(z.tobytes())
         P_.stdin.close();P_.wait()
-        inp=['-i','ovoz.mp3'];fc=[f'[1]aresample=48000,aformat=channel_layouts=stereo,adelay={int(OFF*1000)}:all=1[v]']
+        inp=['-i','ovoz.mp3'];fc=[f'[1]aresample=48000,aformat=channel_layouts=stereo,volume=1.4,adelay={int(OFF*1000)}:all=1[v]']
         for j,(f,t,v) in enumerate(EV): inp+=['-i',f'sfx/{f}.mp3'];fc.append(f'[{j+2}]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={int(t*1000)}:all=1[a{j}]')
         fc=';'.join(fc)+';[v]'+''.join(f'[a{j}]' for j in range(len(EV)))+f'amix={len(EV)+1}:normalize=0,alimiter=limit=0.84:level=0,apad,atrim=0:{DUR}[a]'
         subprocess.run(['ffmpeg','-v','error','-y','-i','v3.mp4',*inp,'-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',sys.argv[2]],check=True)
