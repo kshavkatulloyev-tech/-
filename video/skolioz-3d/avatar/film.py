@@ -49,7 +49,7 @@ steps=[t+off for a,b,u,v in acts.WALKS for t in np.arange(a+.12,b,(b-a)/(abs(v-u
 EV=[('whoosh_1',v0-.35,.35),('whoosh_2',v1-.4,.35)]+[('pop_1',t+off,.16) for t in(8.2,14.3,15.7,21.0,26.8)]
 inp=['-i','vo/Charon.wav','-i','clip.mp4','-i','bed.wav'];fc=[
  '[1]aresample=48000,highpass=f=70,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,asplit[h0][h1]',
- f'[h0]atrim=0:2.15,afade=out:st=2.05:d=0.1[hk]',f'[h1]atrim=start={C0/30},asetpts=PTS-STARTPTS,adelay={ms(v1)}:all=1[na]',
+ f'[h0]atrim=0:2.15,afade=out:st=2.05:d=0.1,volume=-3dB[hk]',f'[h1]atrim=start={C0/30},asetpts=PTS-STARTPTS,adelay={ms(v1)}:all=1[na]',
  f'[2:a]aresample=48000,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,afade=out:st=7.72:d=0.05,volume=-4dB,adelay={ms(v0)}:all=1[cl]',
  '[hk][cl][na]amix=3:normalize=0:duration=longest,apad,asplit[v][k]',
  '[3]aresample=48000,aformat=channel_layouts=stereo,asplit[b0][b1]',f'[b0]atrim=0:2.4,afade=out:st=1.9:d=0.5[m0]',f'[b1]atrim=start={C0/30},asetpts=PTS-STARTPTS,afade=in:d=0.6,adelay={ms(v1)}:all=1[m1]',
