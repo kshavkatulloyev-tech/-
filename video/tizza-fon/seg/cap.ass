@@ -1,0 +1,40 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: C,Inter,70,&H00FFFFFF,&H00201408,&H96000000,1,1,7,3,2,90,90,400
+[Events]
+Format: Layer,Start,End,Style,Text
+Dialogue: 0,0:00:00.38,0:00:00.94,C,{\c&H5CC8FF&}Assalomu{\c&HFFFFFF&} alaykum,
+Dialogue: 0,0:00:00.94,0:00:01.50,C,Assalomu {\c&H5CC8FF&}alaykum,{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.50,0:00:01.86,C,{\c&H5CC8FF&}aziz{\c&HFFFFFF&} yurtdoshlar!
+Dialogue: 0,0:00:01.86,0:00:02.74,C,aziz {\c&H5CC8FF&}yurtdoshlar!{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.74,0:00:03.22,C,{\c&H5CC8FF&}Bugungi{\c&HFFFFFF&} maʼruzamiz
+Dialogue: 0,0:00:03.22,0:00:04.06,C,Bugungi {\c&H5CC8FF&}maʼruzamiz{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.06,0:00:04.34,C,{\c&H5CC8FF&}shu{\c&HFFFFFF&} haqda.
+Dialogue: 0,0:00:04.34,0:00:05.30,C,shu {\c&H5CC8FF&}haqda.{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.30,0:00:05.74,C,{\c&H5CC8FF&}Bizni{\c&HFFFFFF&} ijtimoiy tarmoqlarda
+Dialogue: 0,0:00:05.74,0:00:06.30,C,Bizni {\c&H5CC8FF&}ijtimoiy{\c&HFFFFFF&} tarmoqlarda
+Dialogue: 0,0:00:06.30,0:00:06.94,C,Bizni ijtimoiy {\c&H5CC8FF&}tarmoqlarda{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.94,0:00:07.42,C,{\c&H5CC8FF&}kuzatib{\c&HFFFFFF&} boring.
+Dialogue: 0,0:00:07.42,0:00:08.14,C,kuzatib {\c&H5CC8FF&}boring.{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.14,0:00:09.14,C,{\c&H5CC8FF&}Eʼtiboringiz{\c&HFFFFFF&} uchun rahmat.
+Dialogue: 0,0:00:09.14,0:00:09.42,C,Eʼtiboringiz {\c&H5CC8FF&}uchun{\c&HFFFFFF&} rahmat.
+Dialogue: 0,0:00:09.42,0:00:10.46,C,Eʼtiboringiz uchun {\c&H5CC8FF&}rahmat.{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.46,0:00:11.58,C,{\c&H5CC8FF&}Manzilimiz:{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.58,0:00:12.06,C,{\c&H5CC8FF&}Buxoro{\c&HFFFFFF&} viloyati,
+Dialogue: 0,0:00:12.06,0:00:12.62,C,Buxoro {\c&H5CC8FF&}viloyati,{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.62,0:00:13.50,C,{\c&H5CC8FF&}Vobkent{\c&HFFFFFF&} tumani,
+Dialogue: 0,0:00:13.50,0:00:13.94,C,Vobkent {\c&H5CC8FF&}tumani,{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.94,0:00:14.82,C,{\c&H5CC8FF&}Habibullo{\c&HFFFFFF&} Shams klinikasi.
+Dialogue: 0,0:00:14.82,0:00:15.42,C,Habibullo {\c&H5CC8FF&}Shams{\c&HFFFFFF&} klinikasi.
+Dialogue: 0,0:00:15.42,0:00:16.82,C,Habibullo Shams {\c&H5CC8FF&}klinikasi.{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.82,0:00:17.42,C,{\c&H5CC8FF&}Bizda{\c&HFFFFFF&} 50 dan ortiq
+Dialogue: 0,0:00:17.42,0:00:18.02,C,Bizda {\c&H5CC8FF&}50{\c&HFFFFFF&} dan ortiq
+Dialogue: 0,0:00:18.02,0:00:18.26,C,Bizda 50 {\c&H5CC8FF&}dan{\c&HFFFFFF&} ortiq
+Dialogue: 0,0:00:18.26,0:00:18.58,C,Bizda 50 dan {\c&H5CC8FF&}ortiq{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.58,0:00:20.32,C,{\c&H5CC8FF&}fizioterapiya{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.14,0:00:22.06,C,{\c&H5CC8FF&}usullari{\c&HFFFFFF&} mavjud.
+Dialogue: 0,0:00:22.06,0:00:23.40,C,usullari {\c&H5CC8FF&}mavjud.{\c&HFFFFFF&}

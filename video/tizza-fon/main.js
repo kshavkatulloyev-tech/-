@@ -3,7 +3,7 @@ const W=1080,H=1920,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDra
 r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.72;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
 const s=new T.Scene(),TG=new T.Vector3(-.08,.437,-.02);s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.22;
 const c=new T.PerspectiveCamera(16.5,W/H,.1,10);c.position.set(0,.10,1);c.lookAt(0,0,0);
-c.setViewOffset(W,H,-170,250,W,H);
+c.setViewOffset(W,H,-190,215,W,H);
 const L=(col,i,x,y,z,sh)=>{const l=new T.SpotLight(col,i,0,.5,.8);l.position.set(x,y,z);if(sh){l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.camera.near=.2;l.shadow.camera.far=2;l.shadow.bias=-.0002;l.shadow.normalBias=.0008;l.shadow.radius=5}s.add(l,l.target)};
 L(0xffe6cc,3.6,-.45,.4,.6,1);L(0xbfdcff,.7,.6,.1,.4);L(0x5cbcff,6,.4,.3,-.5);L(0xff9d66,2.6,-.45,-.1,-.45);
 const N=`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
