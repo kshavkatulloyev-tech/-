@@ -19,3 +19,7 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -i snd.wav -vf "fade=out:st=29.3:d=0.7,f
 ## Лицензия ва шартлилик
 3D моделлар: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (соддалаштирилган, деформация қилинган). Муаллифни кўрсатиш шарт.
 Ғовак суяк, ҳужайралар, орқа мия ва нервлар код билан ясалган; ичкаридаги масштаб шартли.
+
+## Овозли вариант (кирилл субтитр, 37 сония)
+`vo.json`: субтитрлар, саҳна вақтлари ва якуний ёзув. `voice-charon.wav`: Google Gemini TTS (gemini-3.8-flash-tts, Charon).
+Кадрлар: `MODE=vo node shot.js frames 540 960 2 0:1110:30`, мусиқа: `python3 sound.py bed.wav vo`. Тайёр видео: `output/skolioz-fizioterapiya.mp4`.

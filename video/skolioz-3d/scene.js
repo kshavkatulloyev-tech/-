@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-const $ = i => document.getElementById(i), S = window.SPINE, RENDER = location.hash === '#render';
+const $ = i => document.getElementById(i), S = window.SPINE, VO = location.hash === '#vo' ? await (await fetch('vo.json')).json() : null, RENDER = !!VO || location.hash === '#render';   // #render: 30 s film, #vo: narrated version timed by vo.json
 if (RENDER) document.documentElement.classList.add('render');
 const V3 = (...a) => new THREE.Vector3(...a), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -133,22 +133,22 @@ const T = 30, TXT = [
   [5, 14.6, 'Skolioz', 'Umurtqa yon tomonga egiladi va oʻz oʻqi atrofida buriladi.'],
   [15.2, 19.8, '9-koʻkrak umurtqasi', 'Bu misolda egrilikning eng chekka nuqtasi.'],
   [20.6, 29.4, 'Umurtqa ichi', 'Gʻovak suyak: ingichka toʻsinchalar, ular orasida qizil ilik.']];
-const look = { az: 0, el: 0, z: 1 }; let time = 0, playing = true, override = null, ribs = true;
+let cobbOff = false; const look = { az: 0, el: 0, z: 1 }; let time = 0, playing = true, override = null, ribs = true;
 const keys = (arr, t) => { let i = 0; while (i < arr.length - 2 && t > arr[i + 1][0]) i++; const [a, b] = [arr[i], arr[i + 1]], p = arr[i - 1] || a, n = arr[i + 2] || b, h = b[0] - a[0], u = clamp((t - a[0]) / h);   // Hermite
   const ma = i ? (b[1] - p[1]) / (b[0] - p[0]) * h : 0, mb = arr[i + 2] ? (n[1] - a[1]) / (n[0] - a[0]) * h : 0, u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * ma + (3 * u2 - 2 * u3) * b[1] + (u3 - u2) * mb; };
 const ZOOM = [14.2, 20.6], IN = [20.6, 30];
 function draw(t) {
-  const k = override ?? ss(4.6, 9.4, t); setCurve(k); if (override === null) $('curve').value = k;
+  const k = (override ?? ss(4.6, 9.4, t)) * (VO ? VO.curve : 1); setCurve(k); if (override === null) $('curve').value = k;
   const W = canvas.clientWidth, H = canvas.clientHeight, uiH = RENDER ? 0 : $('ui').offsetHeight; if (gl.domElement.width !== (W * gl.getPixelRatio() | 0)) gl.setSize(W, H, false);
   cam.aspect = W / H; cam.fov = 32;
   const z = clamp((t - ZOOM[0]) / (ZOOM[1] - ZOOM[0])), zi = ss(0, 1, z) * .55 + z * .45, inside = t > IN[0], R9 = cy('T9');
   const p0 = deform(path.getPointAt(0), R9), p1 = deform(path.getPointAt(.02), R9), out = p0.clone().sub(p1).normalize();
-  const fit = (W / H > .8 ? 1400 : RENDER ? 1450 : 1540) * Math.max(1, .5 / (W / H)) * H / (H - uiH), up = V3(0, 1, 0), pos = V3(), tgt = V3();
+  const fit = (W / H > .8 ? 1400 : VO ? 1660 : RENDER ? 1450 : 1540) * Math.max(1, .5 / (W / H)) * H / (H - uiH), up = V3(0, 1, 0), pos = V3(), tgt = V3();
   if (!inside) {
     const endAz = Math.atan2(out.x, out.z), endEl = Math.asin(out.y), a = ss(0, .75, z);
     const azT = keys([[0, -.3], [5, .95], [10.4, 2.95], [13, 3.35], [17.2, 5.75], [20.6, 6.2832 + endAz]], t), az = mix(azT, 6.2832 + endAz, ss(.55, 1, z)) + look.az * (1 - ss(.7, 1, z)), el = clamp(mix(.06 + .05 * Math.sin(t * .5), endEl, a) + look.el * (1 - ss(.7, 1, z)), -1.4, 1.4);
     const q = 6.6, d = (fit * (Math.exp(-q * zi) - Math.exp(-q)) / (1 - Math.exp(-q))) * mix(look.z, 1, ss(.7, 1, z)) + .001;
-    tgt.set(0, W / H > .8 ? 95 : RENDER ? 122 : 146, -12).lerp(p0, ss(0, .5, z)); pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(tgt);
+    tgt.set(0, W / H > .8 ? 95 : VO ? 28 : RENDER ? 122 : 146, -12).lerp(p0, ss(0, .5, z)); pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(tgt);
     if (d < 1) tgt.copy(pos).sub(out);
     cam.near = Math.max(.05, d * .02); cam.far = d * 3 + 1500;
   } else {
@@ -172,15 +172,27 @@ function draw(t) {
     cells.forEach((c, i) => { const [p, a, b] = frame(.14 + .86 * ((c.u + t * .006) % 1)); p.addScaledVector(a, Math.cos(c.a) * c.r).addScaledVector(b, Math.sin(c.a) * c.r); const w = deform(p, R9), near = ss(.5, 1.1, w.distanceTo(pos)) * op; Q.setFromAxisAngle(c.q, c.a + t * c.w); rbc.setMatrixAt(i, M.compose(w, Q, s.setScalar(c.s * near))); });
     fats.forEach(([p, r], i) => { const w = deform(p, R9); fat.setMatrixAt(i, M.compose(w, Q.identity(), s.setScalar(r * ss(.5, 1.2, w.distanceTo(pos))))); }); rbc.instanceMatrix.needsUpdate = fat.instanceMatrix.needsUpdate = true; }
   /* Cobb angle, shown while the back or front faces the camera */
-  const c = cobb(), face = Math.abs(camL.z), lv = (override !== null ? 1 : ss(9.2, 10, t)) * (1 - ss(13.2, 14, t)) * ss(.86, .95, face) * (c.deg > 4 ? 1 : 0);
+  const c = cobb(), face = Math.abs(camL.z), lv = (override !== null ? 1 : ss(9.2, 10, t)) * (1 - ss(13.2, 14, t)) * ss(.86, .95, face) * (c.deg > 4 && !cobbOff ? 1 : 0);
   lm.opacity = lv; lines.forEach(l => l.visible = lv > .01); $('cobb').hidden = lv < .01;
   if (lv > .01) { const ends = [c.top, c.bot].map(([th, y], i) => { const p = deform(V3(lerpC(y, 0), y + (i ? -13 : 11), lerpC(y, 2)), y), d = V3(Math.cos(th), -Math.sin(th), 0), a = p.clone().addScaledVector(d, -24), b = p.clone().addScaledVector(d, 104); lines[i].position.copy(a).lerp(b, .5); lines[i].scale.set(1, a.distanceTo(b), 1); lines[i].quaternion.setFromUnitVectors(V3(0, 1, 0), d); return b; });
-    const m = ends[0].lerp(ends[1], .5).project(cam), dirX = Math.sign(rt.x), e = $('cobb'); e.style.opacity = lv; e.innerHTML = c.deg + '°<small>Kobb burchagi</small>'; const w = e.offsetWidth, x = clamp((m.x * .5 + .5) * W + dirX * (w / 2 + 6) - w / 2, 10, W - w - 10); e.style.transform = `translate(${x}px,${(.5 - m.y * .5) * H - e.offsetHeight / 2}px)`; }
+    const m = ends[0].lerp(ends[1], .5).project(cam), dirX = Math.sign(rt.x), e = $('cobb'); e.style.opacity = lv; e.innerHTML = c.deg + '°<small>' + (VO ? VO.cobb : 'Kobb burchagi') + '</small>'; const w = e.offsetWidth, x = clamp((m.x * .5 + .5) * W + dirX * (w / 2 + 6) - w / 2, 10, W - w - 10); e.style.transform = `translate(${x}px,${(.5 - m.y * .5) * H - e.offsetHeight / 2}px)`; }
   const x = TXT.find(x => t < x[1] + .3) || TXT.at(-1), o = Math.min(ss(x[0], x[0] + .5, t) || (x[0] ? 0 : 1), 1 - ss(x[1] - .2, x[1] + .3, t)); if ($('ttl').textContent !== x[2]) { $('ttl').textContent = x[2]; $('sub').textContent = x[3]; } $('cap').style.opacity = !x[0] && !RENDER ? Math.max(o, t < 4 ? 1 : 0) : o;
   gl.render(scene, cam);
 }
+/* narrated version: vo time -> film time (monotone pieces eased at the joints), captions from vo.json */
+function narrated(t) {
+  const W = VO.warp, n = W.length, s = W.slice(1).map((b, i) => (b[1] - W[i][1]) / (b[0] - W[i][0])), m = W.map((_, i) => i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]));
+  let i = 0; while (i < n - 2 && t > W[i + 1][0]) i++; const [a, b] = [W[i], W[i + 1]], h = b[0] - a[0], u = clamp((t - a[0]) / h), u2 = u * u, u3 = u2 * u;
+  cobbOff = t > 30; draw((2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * h * m[i] + (3 * u2 - 2 * u3) * b[1] + (u3 - u2) * h * m[i + 1]);
+  const fade = (a, b) => Math.min(a <= 0 ? 1 : ss(a, a + .16, t), 1 - ss(b - .12, b, t)), T = VO.title, c = VO.caps.find(c => t >= c[0] && t < c[1]);
+  const hook = t < T[1]; $('cap').style.opacity = 0; $('line').classList.toggle('big', hook);
+  $('line').textContent = hook ? T[2] : c ? c[2] : ''; $('line').style.opacity = hook ? fade(T[0], T[1]) : c ? fade(c[0], c[1]) : 0;
+  $('end').style.opacity = ss(VO.end[0], VO.end[0] + .6, t); $('blk').style.opacity = VO.dip ? VO.dip.reduce((o, d) => Math.max(o, 1 - Math.abs(t - d[0]) / d[1]), 0) : 0; return true;
+}
+if (VO) { document.documentElement.classList.add('vo'); $('end').innerHTML = `<b>${VO.end[1]}</b><i>${VO.end[2]}</i><span>${VO.end[3]}</span>`; $('vc').textContent = VO.credit; }
+
 /* ---------- controls ---------- */
-if (RENDER) { gl.setPixelRatio(devicePixelRatio); window.frameAt = t => { draw(t); return true; }; }
+if (RENDER) { gl.setPixelRatio(devicePixelRatio); window.frameAt = VO ? narrated : t => { draw(t); return true; }; }
 else {
   let px = Math.min(devicePixelRatio, 2); gl.setPixelRatio(px);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) playing = false;

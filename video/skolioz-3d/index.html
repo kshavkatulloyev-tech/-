@@ -30,6 +30,13 @@ input[type=range]{flex:1;height:44px;accent-color:var(--accent);min-width:80px}
 #credit{font-size:13px;color:#a3b0aa}#credit a{color:inherit}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:18px}
 .render #ui{display:none}.render #vc{display:block}#vc{display:none;position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:17px;color:#b9c3bd}
+#line,#end,#blk{display:none}
+.vo #line{display:block;position:absolute;left:16px;right:16px;top:71.5%;text-align:center;white-space:pre-line;font:600 32px/1.18 "Source Serif 4",serif;text-shadow:0 0 3px #071211,0 2px 14px #071211,0 0 34px #071211}
+.vo #shade{background:linear-gradient(#0a1514cc,#0a151400 24%,#0a151400 60%,#0a1514b0 76%,#0a1514d9)}
+.vo #line.big{font-size:42px;line-height:1.1}
+.vo #end{display:block;position:absolute;inset:auto 0 0;padding:120px 20px 128px;text-align:center;opacity:0;background:linear-gradient(#0a151400,#0a1514f5 34%)}
+#end b,#end i,#end span{display:block;font-style:normal}#end b{font:600 34px/1.1 "Source Serif 4",serif}#end i{font:600 38px/1.2 "Source Sans 3",sans-serif;color:var(--accent);margin:12px 0 6px}#end span{font-size:21px;color:var(--soft)}
+.vo #blk{display:block;position:absolute;inset:0;background:#0a1514;opacity:0}
 @media(max-height:720px) and (max-width:600px){#cap p{display:none}}
 @media(max-height:480px){#cap p,#credit{display:none}}
 </style>
@@ -37,7 +44,7 @@ input[type=range]{flex:1;height:44px;accent-color:var(--accent);min-width:80px}
 </head><body>
 <div id="stage"><canvas id="c" aria-label="Umurtqa pogʻonasining 3D modeli"></canvas><div id="shade"></div><div id="dim"></div>
 <div id="cap"><h1 id="ttl">Skolioz 3D</h1><p id="sub"></p></div>
-<div id="cobb" hidden></div>
+<div id="cobb" hidden></div><div id="line"></div><div id="end"></div><div id="blk"></div>
 <div id="ui"><div class="row" style="flex-wrap:nowrap"><button id="play">Toʻxtatish</button><input id="time" type="range" min="0" max="30" step="0.01" value="0" aria-label="Vaqt"></div>
 <div class="ch"><button id="b1" data-t="1.5">Sogʻlom</button><button id="b2" data-t="11.3">Skolioz</button><button id="b3" data-t="18.2">Yaqindan</button><button id="b4" data-t="24">Ichkarida</button></div>
 <div class="row"><label for="curve">Egrilik <input id="curve" type="range" min="0" max="1" step="0.01" value="0"></label><button id="ribs" aria-pressed="true">Qovurgʻalar</button></div>
