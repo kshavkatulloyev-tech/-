@@ -54,6 +54,28 @@ def mix(n,lv):
         put(boom(1.3,130),1.7,1.);put(N(f(noise(.35),80,1500)*np.exp(-T(.35)*16)),1.7,.5)
         for o,g in((1.88,.28),(2.02,.16),(2.12,.09)):put(N(f(noise(.05),900,5000)*np.exp(-T(.05)*90)),o,g)
         d=1.1;t=T(d);put(N(f(noise(d),600,3000)*np.exp(-t*4)),1.74,.12)
+    tone=lambda fr,d,dec=6,h=(1,.3,.1):(lambda t:sum(a*np.sin(2*np.pi*fr*(i+1)*t) for i,a in enumerate(h))*np.exp(-t*dec)*np.minimum(1,t*400))(T(d))
+    if n=='rentgen':
+        for o in(.07,.17,.24):put(N(zap(.05)),o,.25)
+        t=T(2.2);hum=(np.sin(2*np.pi*50*t)+.6*np.sin(2*np.pi*100*t)+.35*np.sin(2*np.pi*150*t));put(N(hum)*np.minimum(1,t*5)*np.interp(t,[0,1.9,2.2],[1,1,0]),.2,.16)
+        put(boom(.8,80),.24,.45)
+        d=1.4;t=T(d);fq=420+520*np.sin(np.pi*t/d*.5)**2;x=np.sin(2*np.pi*np.cumsum(fq)/SR)*(.7+.3*np.sin(2*np.pi*23*t))+.5*N(f(noise(d),1500,6000));put(N(x)*np.sin(np.pi*t/d)**.5,.7,.16)
+        put(lib('whoosh_1'),.75,.3);put(tone(1318,.9,5),1.98,.16);put(tone(1760,.9,5),2.06,.16)
+    if n=='hologram':
+        d=.5;t=T(d);put(N(np.sin(2*np.pi*np.cumsum(90+700*(t/d)**2)/SR)*np.sin(np.pi*t/d)),.12,.25);put(boom(.7,110),.33,.3)
+        t=T(2.);x=np.sin(2*np.pi*110*t)+.6*np.sin(2*np.pi*165.6*t)+.4*np.sin(2*np.pi*220.7*t);put(N(x*(.75+.25*np.sin(2*np.pi*7*t)))*np.minimum(1,t*4)*np.interp(t,[0,1.6,2],[1,1,0]),.33,.13)
+        sc=[523,622,784,932,1047,1245,1568,1865]
+        for k in range(19):put(st(tone(sc[(k*3)%8]*(1+(k>9)),.14,28,(1,.2)),(-.6,.6)[k%2]),.42+k*.05,.10)
+        for fr in(18,27,33,41,46):put(st(np.sign(np.sin(2*np.pi*rng.uniform(80,900)*T(.07)))*np.repeat(rng.random(25),135)[:len(T(.07))],rng.uniform(-.5,.5)),fr/30,.09)
+        put(tone(1047,1.,4),1.66,.17);put(tone(1568,1.,4),1.75,.17);put(lib('sparkle_1'),1.8,.3)
+    if n=='qongiroq':
+        mel=[(0,784),(.12,988),(.24,1175),(.42,988),(.54,1319),(.72,1175)]
+        for b0 in(.05,.79):
+            for o,q in mel:
+                if b0+o<1.4:put(tone(q,.45,9,(1,.12,.28,.05)),b0+o,.2)
+        for o in(0,22/30):
+            t=T(.43 if o+.43<1.4 else 1.4-o);put(N(np.tanh(3*np.sin(2*np.pi*165*t))+.5*f(noise(len(t)/SR),100,900)[:len(t)])*np.minimum(1,np.minimum(t*60,(t[-1]-t)*60)),o,.13)
+        put(lib('click_1'),1.4,.6);put(tone(660,.25,12),1.47,.2);put(tone(990,.4,9),1.57,.2);put(lib('swoosh_transition_1'),1.55,.4)
     sp=off/SR+.85;tt=np.arange(L)/SR;S*=np.interp(tt,[sp-.25,sp+.1,sp+1.6],[1,.3,0])[:,None]
     V=np.zeros((L,2));V[off:]=vo*np.minimum(1,np.arange(len(vo))/(.15*SR))[:,None]
     pk=np.abs(vo).max();V*=.8/pk;m=S*.75+V;m=np.tanh(m*1.05)*.93
