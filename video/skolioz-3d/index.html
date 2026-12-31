@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Skolioz 3D</title>
+<meta name="claude:search" content="Interactive 3D animation in Uzbek about scoliosis. A camera circles an anatomical human spine that bends into an S-shaped curve, then flies into the ninth thoracic vertebra and through its spongy bone. Viewers can play, scrub, drag to rotate, zoom and change the curvature. Dark documentary look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3ebdd;--soft:#c3c9c2;--accent:#e2745c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b1716;color:var(--ink);font:17px/1.45 "Source Sans 3","Noto Sans",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;background:radial-gradient(90% 60% at 50% 42%,#35524d 0,#1a2f2d 48%,#0a1514 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a1514cc,#0a151400 24%,#0a151400 72%,#0a1514d9)}
+#dim{position:absolute;inset:0 0 auto;height:34%;pointer-events:none;opacity:0;background:linear-gradient(#0a1514e6,#0a151499 55%,#0a151400)}
+#cap{position:absolute;left:0;right:0;top:0;padding:clamp(18px,4vh,56px) clamp(18px,5vw,64px);pointer-events:none;text-shadow:0 1px 12px #0009}
+h1{font:600 clamp(32px,7.4vmin,64px)/1.05 "Source Serif 4","Noto Serif",serif;margin:0 0 8px;text-wrap:balance}
+#cap p{margin:0;max-width:30ch;font-size:clamp(17px,3.5vmin,30px);line-height:1.3;color:var(--soft)}
+#cobb{position:absolute;left:0;top:0;font:600 clamp(24px,5.4vmin,44px)/1.05 "Source Serif 4",serif;pointer-events:none;white-space:nowrap;text-shadow:0 1px 10px #000}
+#cobb small{display:block;font:400 .58em "Source Sans 3",sans-serif;color:var(--soft)}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ch button{padding:0 4px}
+#ui{position:absolute;left:0;right:0;bottom:0;padding:12px clamp(16px,4vw,48px) 12px;display:grid;gap:6px;max-width:900px;margin:auto}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:#17302dd9;border:1px solid #4d6d67;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+#play{background:var(--accent);border-color:var(--accent);color:#1d0f0b;min-width:104px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{background:#d9e2d6;color:#12211f}
+label{display:flex;gap:10px;align-items:center;flex:1 1 150px;font-size:16px}
+input[type=range]{flex:1;height:44px;accent-color:var(--accent);min-width:80px}
+#credit{font-size:13px;color:#a3b0aa}#credit a{color:inherit}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:18px}
+.render #ui{display:none}.render #vc{display:block}#vc{display:none;position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:17px;color:#b9c3bd}
+@media(max-height:720px) and (max-width:600px){#cap p{display:none}}
+@media(max-height:480px){#cap p,#credit{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</head><body>
+<div id="stage"><canvas id="c" aria-label="Umurtqa pogʻonasining 3D modeli"></canvas><div id="shade"></div><div id="dim"></div>
+<div id="cap"><h1 id="ttl">Skolioz 3D</h1><p id="sub"></p></div>
+<div id="cobb" hidden></div>
+<div id="ui"><div class="row" style="flex-wrap:nowrap"><button id="play">Toʻxtatish</button><input id="time" type="range" min="0" max="30" step="0.01" value="0" aria-label="Vaqt"></div>
+<div class="ch"><button id="b1" data-t="1.5">Sogʻlom</button><button id="b2" data-t="11.3">Skolioz</button><button id="b3" data-t="18.2">Yaqindan</button><button id="b4" data-t="24">Ichkarida</button></div>
+<div class="row"><label for="curve">Egrilik <input id="curve" type="range" min="0" max="1" step="0.01" value="0"></label><button id="ribs" aria-pressed="true">Qovurgʻalar</button></div>
+<div id="credit">Suring: aylanadi. Ikki barmoq yoki gʻildirak: yaqinlashadi. Ichki masshtab shartli. 3D model: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, moslashtirilgan.</div></div>
+<div id="vc">3D model: BodyParts3D, © DBCLS, CC BY 4.0 (moslashtirilgan)</div>
+<div id="load">3D model yuklanmoqda…</div></div>
+<script src="spine-data.js"></script>
+<script type="module" src="scene.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+# Сколиоз 3D (Three.js)
+
+30 сониялик саҳна: камера умуртқа поғонаси атрофида айланади, сколиоз эгрилиги пайдо бўлади (Кобб бурчаги 47°), кейин камера 9-кўкрак умуртқаси ичига, ғовак суякка киради.
+
+- `index.html`, `scene.js`: интерактив саҳифа (three 0.180.0 jsDelivr'дан юкланади)
+- `spine-data.js`: `prep.py` яратган 3D маълумот
+- `sound.py`: товуш йўлакчаси, `shot.js`: кадрларни рендер қилиш
+- Тайёр видео: `output/skolioz-3d.mp4`
+
+## Қайта яратиш
+```
+pip install numpy scipy trimesh fast-simplification embreex scikit-image
+python3 prep.py <BodyParts3D_data>        # github.com/Kevin-Mattheus-Moerman/BodyParts3D
+python3 sound.py snd.wav
+THREE_DIR=<three/build> node shot.js frames 540 960 2 0:900:30
+ffmpeg -framerate 30 -i frames/%05d.jpg -i snd.wav -vf "fade=out:st=29.3:d=.7,format=yuv420p" -c:v libx264 -crf 19 -c:a aac -shortest out.mp4
+```
+
+## Лицензия ва шартлилик
+3D моделлар: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (соддалаштирилган, деформация қилинган). Муаллифни кўрсатиш шарт.
+Ғовак суяк, ҳужайралар, орқа мия ва нервлар код билан ясалган; ичкаридаги масштаб шартли.
