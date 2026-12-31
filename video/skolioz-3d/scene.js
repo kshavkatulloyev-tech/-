@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-const $ = i => document.getElementById(i), S = window.SPINE, VO = location.hash === '#vo' ? await (await fetch('vo.json')).json() : null, RENDER = !!VO || location.hash === '#render';   // #render: 30 s film, #vo: narrated version timed by vo.json
+const $ = i => document.getElementById(i), S = window.SPINE, VO = location.hash.startsWith('#vo') ? await (await fetch(location.hash.slice(1) + '.json')).json() : null, RENDER = !!VO || location.hash === '#render';   // #render: 30 s film, #vo: narrated version timed by vo.json
 if (RENDER) document.documentElement.classList.add('render');
 const V3 = (...a) => new THREE.Vector3(...a), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -183,7 +183,7 @@ function draw(t) {
 function narrated(t) {
   const W = VO.warp, n = W.length, s = W.slice(1).map((b, i) => (b[1] - W[i][1]) / (b[0] - W[i][0])), m = W.map((_, i) => i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]));
   let i = 0; while (i < n - 2 && t > W[i + 1][0]) i++; const [a, b] = [W[i], W[i + 1]], h = b[0] - a[0], u = clamp((t - a[0]) / h), u2 = u * u, u3 = u2 * u;
-  cobbOff = t > 30; draw((2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * h * m[i] + (3 * u2 - 2 * u3) * b[1] + (u3 - u2) * h * m[i + 1]);
+  cobbOff = t > (VO.cobbOff ?? 30); draw((2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * h * m[i] + (3 * u2 - 2 * u3) * b[1] + (u3 - u2) * h * m[i + 1]);
   const fade = (a, b) => Math.min(a <= 0 ? 1 : ss(a, a + .16, t), 1 - ss(b - .12, b, t)), T = VO.title, c = VO.caps.find(c => t >= c[0] && t < c[1]);
   const hook = t < T[1]; $('cap').style.opacity = 0; $('line').classList.toggle('big', hook);
   $('line').textContent = hook ? T[2] : c ? c[2] : ''; $('line').style.opacity = hook ? fade(T[0], T[1]) : c ? fade(c[0], c[1]) : 0;

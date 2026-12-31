@@ -27,3 +27,7 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -i snd.wav -vf "fade=out:st=29.3:d=0.7,f
 ## Аватарли вариант (41 сония)
 Хук → шифокорнинг саломи (ўз видеоси, репода сақланмайди: репо очиқ) → юрувчи 3D аватарли анимация.
 `avatar/avatar3d.py` (Blender 5.3 `bpy`, `claude/awesome-mayer-hih92s` тармоғидаги тизза видеосидан), `avatar/acts.py` (ҳаракатлар), `avatar/film.py` (йиғиш).
+
+### «Клиника Вобкент» овози билан
+`vo-klinika.json` (субтитр ва саҳна вақтлари), `avatar/klinika.json` (эски → янги нутқ вақти). `MODE=vo-klinika`, `RETIME=avatar/klinika.json`, `python3 sound.py bed.wav vo avatar/klinika.json`.
+Овоз файли ва шифокор ролиги репода сақланмайди.

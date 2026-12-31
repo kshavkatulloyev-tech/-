@@ -7,11 +7,12 @@ from PIL import Image,ImageDraw,ImageFilter
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import acts
 from acts import sm,c01
 D,OUT=sys.argv[1:3];D=os.path.abspath(D);OUT=os.path.abspath(OUT);os.chdir(D)
-W,H=1080,1920;HOOK,CLIP,C0,END,X=66,233,168,1110,8;FEET=1290;TOT=HOOK+CLIP+END-C0
+W,H=1080,1920;CLIPS={'clip.mp4':(233,[(2.45,5.0),(5.03,7.7)]),'rentgen.mp4':(218,[(2.05,4.58),(4.6,7.2)])};CF=os.environ.get('CLIP','rentgen.mp4')   # greeting clip: frames, caption times
+HOOK,CLIP,C0,END,X=66,CLIPS[CF][0],168,(round(acts.RT['len']*30) if acts.RT else 1110),8;FV=os.environ.get('FV','fv');VOICE=os.environ.get('VOICE','vo/Charon.wav');BED=os.environ.get('BED','bed.wav');FEET=1290;TOT=HOOK+CLIP+END-C0
 AVD=os.environ.get('AVR','av/avr');AVF=sorted(int(f[:4]) for f in os.listdir(AVD) if f[4:]=='.png' and f[:4].isdigit())
-CAPS=[(2.45,5.0),(5.03,7.7)];cap=[Image.open(f'cap{i}.png').convert('RGBA') for i in(0,1)]
-clip=subprocess.Popen(['ffmpeg','-v','error','-i','clip.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-def film(n): return Image.open(f'fv2/{n:05d}.jpg' if n<180 and n>=C0 else f'fv/{n:05d}.jpg').convert('RGB')
+CAPS=CLIPS[CF][1];cap=[Image.open(f'cap{i}.png').convert('RGBA') for i in(0,1)]
+clip=subprocess.Popen(['ffmpeg','-v','error','-i',CF,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+def film(n): return Image.open(f'fv2/{n:05d}.jpg' if FV=='fv' and C0<=n<180 else f'{FV}/{n:05d}.jpg').convert('RGB')
 def fadea(im,k):
     if k>=1: return im
     im=im.copy();im.putalpha(im.getchannel('A').point(lambda v:int(v*k)));return im
@@ -20,7 +21,7 @@ def disc(cv,x,k):
     o=Image.new('RGBA',(W,H));d=ImageDraw.Draw(o);w=142*k
     d.ellipse([x-w,FEET-2,x+w,FEET+46],fill=(20,60,58,255));d.ellipse([x-w,FEET-18,x+w,FEET+30],fill=(52,112,106,255),outline=(178,226,214,255),width=4);cv.alpha_composite(o)
 def doc(im,n):
-    T=n/30;x=acts.pos(T);cv=im.convert('RGBA');a=c01(1-abs(T-30.275)/.3) if abs(T-30.275)<.3 else 0
+    T=n/30;x=acts.pos(T);cv=im.convert('RGBA');q=acts.inv(30.275);a=c01(1-abs(T-q)/.3);T=acts.g(T)
     disc(cv,acts.LX,sm((T-6.7)/.25)*sm((13.15-T)/.25));disc(cv,acts.RX,sm((T-13.75)/.25))
     p=Image.open(f'{AVD}/{AVF[max(0,bisect.bisect(AVF,n)-1)]:04d}.png').convert('RGBA');s=0.94
     o=Image.new('RGBA',(W,H));ImageDraw.Draw(o).ellipse([x-118,FEET-22,x+118,FEET+20],fill=(0,10,10,150));cv.alpha_composite(o.filter(ImageFilter.GaussianBlur(11)))
@@ -45,12 +46,12 @@ if len(sys.argv)>3:
     for i,m in enumerate(o): g.paste(m,(i%k*330,i//k*587))
     g.save(OUT);sys.exit()
 v0=HOOK/30;v1=(HOOK+CLIP)/30;off=v1-C0/30;ms=lambda s:int(s*1000)
-steps=[t+off for a,b,u,v in acts.WALKS for t in np.arange(a+.12,b,(b-a)/(abs(v-u)/146))]
-EV=[('whoosh_1',v0-.35,.35),('whoosh_2',v1-.4,.35)]+[('pop_1',t+off,.16) for t in(8.2,14.3,15.7,21.0,26.8)]
-inp=['-i','vo/Charon.wav','-i','clip.mp4','-i','bed.wav'];fc=[
+steps=[acts.inv(t)+off for a,b,u,v in acts.WALKS for t in np.arange(a+.12,b,(b-a)/(abs(v-u)/146))]
+EV=[('whoosh_1',v0-.35,.35),('whoosh_2',v1-.4,.35)]+[('pop_1',acts.inv(t)+off,.16) for t in(8.2,14.3,15.7,21.0,26.8)]
+inp=['-i',VOICE,'-i',CF,'-i',BED];fc=[
  '[1]aresample=48000,highpass=f=70,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,asplit[h0][h1]',
  f'[h0]atrim=0:2.15,afade=out:st=2.05:d=0.1,volume=-3dB[hk]',f'[h1]atrim=start={C0/30},asetpts=PTS-STARTPTS,adelay={ms(v1)}:all=1[na]',
- f'[2:a]aresample=48000,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,afade=out:st=7.72:d=0.05,volume=-4dB,adelay={ms(v0)}:all=1[cl]',
+ f'[2:a]aresample=48000,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,afade=out:st={CLIP/30+(.03 if CF!="clip.mp4" else -.047)}:d=0.05,volume=-4dB,adelay={ms(v0)}:all=1[cl]',
  '[hk][cl][na]amix=3:normalize=0:duration=longest,apad,asplit[v][k]',
  '[3]aresample=48000,aformat=channel_layouts=stereo,asplit[b0][b1]',f'[b0]atrim=0:2.4,afade=out:st=1.9:d=0.5[m0]',f'[b1]atrim=start={C0/30},asetpts=PTS-STARTPTS,afade=in:d=0.6,adelay={ms(v1)}:all=1[m1]',
  '[m0][m1]amix=2:normalize=0:duration=longest,volume=0.28,apad[b]','[b][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[d]']
