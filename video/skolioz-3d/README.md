@@ -13,7 +13,7 @@ pip install numpy scipy trimesh fast-simplification embreex scikit-image
 python3 prep.py <BodyParts3D_data>        # github.com/Kevin-Mattheus-Moerman/BodyParts3D
 python3 sound.py snd.wav
 THREE_DIR=<three/build> node shot.js frames 540 960 2 0:900:30
-ffmpeg -framerate 30 -i frames/%05d.jpg -i snd.wav -vf "fade=out:st=29.3:d=.7,format=yuv420p" -c:v libx264 -crf 19 -c:a aac -shortest out.mp4
+ffmpeg -framerate 30 -i frames/%05d.jpg -i snd.wav -vf "fade=out:st=29.3:d=0.7,format=yuv420p" -c:v libx264 -crf 19 -c:a aac -shortest out.mp4
 ```
 
 ## Лицензия ва шартлилик
