@@ -77,6 +77,7 @@ def mix(n,lv):
             t=T(.43 if o+.43<1.4 else 1.4-o);put(N(np.tanh(3*np.sin(2*np.pi*165*t))+.5*f(noise(len(t)/SR),100,900)[:len(t)])*np.minimum(1,np.minimum(t*60,(t[-1]-t)*60)),o,.13)
         put(lib('click_1'),1.4,.6);put(tone(660,.25,12),1.47,.2);put(tone(990,.4,9),1.57,.2);put(lib('swoosh_transition_1'),1.55,.4)
     sp=off/SR+1.15;tt=np.arange(L)/SR;S*=np.interp(tt,[sp-.25,sp+.1,sp+1.6],[1,.3,0])[:,None]
+    for x in(2.08,3.36,4.91,6.61):put(lib('pop_2'),x,.12)
     V=np.zeros((L,2));V[off:]=vo*np.minimum(1,np.arange(len(vo))/(.15*SR))[:,None]
     pk=np.abs(vo).max();V*=.8/pk;m=S*.75+V;m=np.tanh(m*1.05)*.93
     m.astype(np.float32).tofile(f'out/{n}.f32')

@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:260}});
+const G=[['Assalomu','alaykum,'],['aziz','yurtdoshlar!'],['Bugungi','maʼruzamiz'],['shu','haqida']];
+for(let g=0;g<4;g++)for(let w=0;w<2;w++){await p.setContent(`<style>*{margin:0}body{background:transparent;height:260px;display:grid;place-items:center;font:800 88px Inter;letter-spacing:-2px;color:#fff}div{white-space:nowrap;text-shadow:0 0 3px #04142e,0 3px 6px rgba(4,16,40,.95),0 6px 26px rgba(4,16,40,.8);-webkit-text-stroke:0}b{font-weight:800;color:#ffd02e}</style><div>${G[g].map((x,i)=>i==w?`<b>${x}</b>`:x).join(' ')}</div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`cap_${g}${w}.png`,omitBackground:true})}
+await b.close()})()
