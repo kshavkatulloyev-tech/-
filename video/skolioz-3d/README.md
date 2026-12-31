@@ -43,4 +43,4 @@ Rasmlar repoda yoʻq, ish papkasidagi `px/` ga yuklanadi (Pixabay Content Licens
 | `mashq.jpg` | 8626304 |
 | `massaj.jpg` | 1778029 |
 | `apparat.jpg` | 3336938 |
-| `korset.jpg` | 10192744 (qomat korseti; skolioz uchun maxsus korset emas) |
+| `korset.jpg` | Pixabay emas: foydalanuvchi yuborgan rasm (qomat korrektori) |
