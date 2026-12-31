@@ -26,7 +26,7 @@ def art(k):
     sh=(n[...,0]/255*.75+n[...,1]/255*.4);Y_,X_=np.mgrid[0:1920,0:1080];ht=((X_+Y_)%13<1.6)*(n[...,3]>200)*np.clip((.52-sh)/.12,0,1)*.5
     return cv2.GaussianBlur(np.maximum(L,ht).astype('f4'),(0,0),.7)
 ART={k:art(k) for k in 'hd'};LA={k:json.load(open(f'line_{k}.json')) for k in 'hd'}
-AF,AY=.86,-60;AXK={'h':105,'d':-70}
+AF,AY=.86,-60;AXK={'h':150,'d':-95}
 def ln(D_,pts,k,w=4,col=WHT):
     if k<=0: return
     L=[math.dist(a,b) for a,b in zip(pts,pts[1:])];r=sum(L)*min(1,k)
@@ -42,6 +42,7 @@ def capt(t):
     if CS[i]<2.6 and e>2.9: e=WD[FIRST-1]['end']+OFF-1.3+.5
     return (i,CAP[i]) if t<e else None
 def izoh(D_,T,n0):
+    T=min(T,40.05)
     c=capt(T-D);D_.rectangle([68,1570,1012,1712],outline=WHT,width=5);D_.rectangle([80,1582,1000,1700],outline=WHT,width=2);D_.line([(262,1582),(262,1700)],fill=WHT,width=3)
     if c:
         i,z=c;s=hw(' '.join(q[0] for q in z));f=fit(D_,s,AR,58,700);wr(D_,(631,1641),s,f,(T-D-CS[i]+.05)/.35,'mm');D_.text((171,1641),f'IZOH {max(1,i-n0+1)}',font=AR(36),fill=WHT,anchor='mm')
@@ -59,7 +60,7 @@ def ball(D_,T,a,p,c,num,txt):
     if k>.8: D_.ellipse([c[0]-40,c[1]-40,c[0]+40,c[1]+40],outline=WHT,width=5);D_.text(c,str(num),font=AR(44),fill=WHT,anchor='mm')
     wr(D_,(c[0],c[1]+(-72 if num==1 else 72)),txt,AR(46),k-.8,'mm')
 def bp1(T):
-    cv,D_=sheet(T,'h',S3,'');ball(D_,T,8.6,AP('h','hcart'),(968,330),1,'togʻay');ball(D_,T,10.4,AP('h','men'),(575,1215),2,'menisk')
+    cv,D_=sheet(T,'h',S3,'');ball(D_,T,8.6,AP('h','hcart'),(968,330),1,'togʻay');ball(D_,T,10.4,AP('h','men'),(640,1215),2,'menisk')
     wr(D_,(540,1512),'1-CHIZMA: SOGʻLOM TIZZA',AR(60),(T-S3-.5)/.7,'mm');izoh(D_,T,bisect.bisect(CS,S3-D+.1)-1);return cv
 def box(D_,x,y,T,a,b,txt,red=False):
     if T<a: return
@@ -87,7 +88,7 @@ def bp2(T):
     if T>38.75:
         k=c01((T-38.75)/.14);s=mix(2.1,1,k);st=stamp();st=st.resize((int(st.width*s),int(st.height*s)),2);
         if k<1: st.putalpha(st.getchannel('A').point(lambda v:int(v*k)))
-        im.alpha_composite(st.crop((max(0,st.width//2-440),0,min(st.width,st.width//2+600),st.height)) if s>1.05 else st,(max(0,int(410-st.width/2)),max(0,int(1190-st.height/2))))
+        im.alpha_composite(st.crop((max(0,st.width//2-440),0,min(st.width,st.width//2+600),st.height)) if s>1.05 else st,(max(0,int(420-st.width/2)),max(0,int(1190-st.height/2))))
     return im
 # ---- dark 3D scene
 PR=np.random.default_rng(7).random((90,5))
@@ -104,11 +105,34 @@ def word(cv,T,k,a,b,cx,cy,s=1.):
 def sh_(im,o=(6,12),bl=9,al=.6):
     b=Image.new('RGBA',(im.width+40,im.height+40));s=Image.new('L',b.size);s.paste(im.getchannel('A'),(20+o[0],20+o[1]));s=s.filter(ImageFilter.GaussianBlur(bl)).point(lambda v:int(v*al));b.paste((4,8,14,255),(0,0),s);b.putalpha(s);b.alpha_composite(im,(20,20));return b
 AVF=sorted(int(f[:4]) for f in os.listdir('avr') if f[4:]=='.png' and f[:4].isdigit())
-def doc(cv,T,y,s=1.,c=1.,x=None):
+def doc(cv,T,y=None,s=1.,c=1.,x=None):
+    p=where(T);x=p[0] if x is None else x;y=p[1] if y is None else y
     if not AVF: return
-    n=round(T*30);i=max(0,bisect.bisect(AVF,n)-1);im=Image.open(f'avr/{AVF[i]:04d}.png').convert('RGBA');x=acts.pos(T) if x is None else x
+    n=round(T*30);i=max(0,bisect.bisect(AVF,n)-1);im=Image.open(f'avr/{AVF[i]:04d}.png').convert('RGBA')
     o=Image.new('RGBA',(W,H));ImageDraw.Draw(o).ellipse([x-135*s*c,y-26*s,x+135*s*c,y+22*s],fill=(0,4,14,150));cv.alpha_composite(o.filter(ImageFilter.GaussianBlur(12)))
     w,h=max(2,int(600*s*c)),int(666*s);im=im.resize((w,h),3) if (w,h)!=im.size else im;lay=Image.new('RGBA',(W,H));lay.paste(im,(int(x-w/2),int(y-630*s)));cv.alpha_composite(lay)
+UPY,DNY=1245,1430
+def where(T):       # x, feet height, on-ledge amount
+    x=acts.pos(T);X=170+(x-215)*735/647
+    if T<13.95: return 170,UPY
+    if T>=S7: return x,1400
+    def hop(a,y0,y1,k): return mix(y0,y1,sm(k))-70*math.sin(math.pi*c01(k))
+    if T<15.65: return X,hop(0,DNY,UPY,(T-15.3)/.32) if T>15.3 else DNY
+    if T<22.62: return X,UPY
+    if T<22.94: return X,hop(0,UPY,DNY,(T-22.62)/.32)
+    if T<24.95: return X,DNY
+    if T<25.27: return X,hop(0,DNY,UPY,(T-24.95)/.32)
+    return X,UPY
+def ledge(cv,x,y,k,draw=False):
+    if k<=.01: return
+    o=Image.new('RGBA',(W,H));D_=ImageDraw.Draw(o);w=150*k
+    if draw:
+        D_.rectangle([x-w,y,x+w,y+26],fill=(30,62,126,255),outline=WHT+(255,),width=4)
+        for q in range(int(-w)+8,int(w)-14,16): D_.line([(x+q,y+24),(x+q+14,y+3)],fill=WHT+(150,),width=2)
+    else:
+        D_.ellipse([x-w,y-4,x+w,y+48],fill=(24,52,74,255));D_.ellipse([x-w,y-20,x+w,y+32],fill=(58,104,134,255),outline=(170,215,238,255),width=4)
+    cv.alpha_composite(o)
+LX=lambda T:(170,sm((T-15.0)/.25)*sm((23.3-T)/.25)) if T<23.9 else (905,sm((T-24.6)/.25))
 def sparks(cv,T,a,p,n=16,col=(255,170,70)):
     u=T-a
     if not 0<u<.9: return
@@ -123,16 +147,17 @@ def pulse(cv,T,p,al,col=(235,60,45)):
         q=(T*1.3+k)%1;r=24+90*q;D_.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],outline=col+(int(230*al*(1-q)),),width=6)
     cv.alpha_composite(o)
 def dark(T):
-    t=T-D;cv=DEEP.copy();dust(cv,T);mv=sm((T-22.7)/2.0);K=7600+900*sm((t-12)/4)-1100*mv+500*sm((t-24)/3);cx,cy=mix(565,480,mv),mix(850,740,mv)
+    t=T-D;cv=DEEP.copy();dust(cv,T);mv=sm((T-22.7)/2.0);K=7600+900*sm((t-12)/4)-1100*mv+500*sm((t-24)/3);cx,cy=mix(610,405,mv),mix(850,775,mv)
     im=knee(t);paste(cv,im,cx,cy,K,1,(120,320,1330,1530));q=lambda k:P(im[2],k,cx,cy,K)
     pulse(cv,T,q('cart'),IN(T,16.6,18.6));pulse(cv,T,q('gap'),IN(T,27.2,29.4))
     al=lambda *a,**k:label(cv,t,*a,**k)
-    al(13.5,16.4,'Togʻay yupqalashadi',q('hcart'),560,330,RED,True);al(22.3,27.2,'Oraliq toraygan',q('gap'),70,420,RED);al(23.8,27.2,'Oʻsimta',q('spur'),800,360,RED)
+    al(13.5,16.4,'Togʻay yupqalashadi',q('hcart'),600,330,RED,True);al(22.3,27.2,'Oraliq toraygan',q('gap'),60,430,RED);al(23.8,27.2,'Oʻsimta',q('spur'),730,350,RED)
     sparks(cv,T,17.0,q('cart'));sparks(cv,T,25.75,q('spur'),18,(255,120,70));sparks(cv,T,27.6,q('gap'),18,(255,80,60))
-    doc(cv,T,1425)
+    lx,lk=LX(T);ledge(cv,lx,UPY,lk);doc(cv,T)
     for k,a,b in(('w2',14.0,16.3),('w3',16.75,18.5),('w4',18.95,20.6),('w5',24.0,25.6),('w6',25.7,27.25),('w7',27.35,29.3)): word(cv,T,k,a,b,540,1500 if k!='x' else 0,.86)
     return cv
 VG0=np.interp(np.arange(H),(1250,1700,1920),(1,.45,.35))[:,None,None]
+CX,CY=278,262;film3.CX,film3.CY=CX,CY;_S=.96
 def intro(T):       # patient, card with sound waves, dive into the knee, the card turns into the doctor
     s0=c01((T-4.7)/1.75);dive=1+2.3*s0**2.2;R_=1500*c01((T-5.25)/1.15)**1.7;t=T-D
     kx,ky=mix(KX,565,sm((T-4.7)/1.6)),mix(KY,850,sm((T-4.7)/1.6));cv=DEEP.copy()
@@ -142,14 +167,15 @@ def intro(T):       # patient, card with sound waves, dive into the knee, the ca
         if R_>0:
             d=np.hypot(XX-kx,(YY-ky)*.8);m=np.clip((d-R_)/(60+R_*.45)+.5,0,1)[...,None]*(1-sm((T-6.0)/.4));glow=np.exp(-((d-R_)/(30+R_*.12))**2)[...,None]*np.array([70,130,160])*(1-sm((T-5.7)/.5));im=np.asarray(cv.convert('RGB'))*(1-m)+im*m+glow
         cv=Image.fromarray(im.clip(0,255).astype('u1')).convert('RGBA')
-    pulse(cv,T,(KX,KY),IN(T,2.6,5.0))
-    f=c01((T-FL0)/(FL1-FL0));waves(cv,T,sm((T-.25)/.4)*(1-sm((T-FL0+.15)/.25)));word(cv,T,'w1',2.0,5.1,560,300,1.)
+    pk=sm((T-2.7)/1.9);pulse(cv,T,(mix(395,KX,pk),mix(1340,KY,pk)),IN(T,2.6,5.0))
+    f=c01((T-FL0)/(FL1-FL0));waves(cv,T,sm((T-.25)/.4)*(1-sm((T-FL0+.15)/.25)));word(cv,T,'w1',2.0,5.0,540,1475,.95)
+    fx=c01(f*2)**2*1.
     if f<.5:
         q=sm((T+.05)/.35);c=max(.02,math.cos(math.pi*f));im=VZ.resize((max(2,int(CW*c)),CH),3)
         if q<1: im.putalpha(im.getchannel('A').point(lambda v:int(v*q)))
-        cv.alpha_composite(im,(int(CX-im.width/2),int(CY-CH/2+40*(1-q))))
-    else: hop=math.sin(math.pi*c01((T-5.67)/.45))*46;doc(cv,T,1460-hop,1,min(1,-math.cos(math.pi*f)*1.0+.02),mix(CX,215,sm((T-5.7)/.6)))
-    if f>.45: sparks(cv,T,5.67,(CX,1250),20,(150,215,250))
+        cv.alpha_composite(im,(int(mix(CX,170,fx)-im.width/2) if CX>im.width/2 else 28,int(mix(CY,560,fx)-CH/2-40*(1-q))))
+    else: g=c01((T-5.67)/.36);yy=mix(850,UPY,g*g)-(26*math.sin(math.pi*c01((T-6.03)/.22)));ledge(cv,170,UPY,sm((T-5.7)/.25));doc(cv,T,yy,1,min(1,-math.cos(math.pi*f)+.02),170)
+    if f>.45: sparks(cv,T,6.03,(170,UPY),20,(150,215,250))
     return cv
 def contact(T):
     cv=DEEP.copy();dust(cv,T);a=(T-S7)*16-40;paste(cv,spin(max(-55,min(55,a))),840,560,4200,.95,(90,240,820,1000));k=sm((T-S7)/.4)
@@ -163,7 +189,7 @@ def contact(T):
         if q<=0: continue
         o=Image.new('RGBA',(W,H));D_=ImageDraw.Draw(o);Y=1480+[0,100,178,256][j];h=[96,70,70,70][j];s=hw(s);w=D_.textlength(s,font=f_);X=540-w/2+int(50*(1-q));D_.rounded_rectangle([X-34,Y-h/2+4,X+w+34,Y+h/2-4],h//2-4,fill=(12,34,52,235),outline=(70,110,140),width=2);D_.text((X,Y),s,font=f_,fill=c,anchor='lm')
         o.putalpha(o.getchannel('A').point(lambda v:int(v*q)));cv.alpha_composite(o)
-    doc(cv,T,1400,1.0);return cv
+    doc(cv,T);return cv
 def wipe(a,b,k):    # slanted edge with a bright line, as a sheet pulled aside
     e=mix(-260,W+260,k);m=((XX+(YY-960)*.16)<e)[...,None];im=np.where(m,np.asarray(b.convert('RGB')),np.asarray(a.convert('RGB'))).astype('f4');l=np.exp(-((XX+(YY-960)*.16-e)/5)**2)[...,None];return Image.fromarray((im*(1-l)+np.array([225,240,255])*l).astype('u1')).convert('RGBA')
 CUR=[(0,0),(0,38),(9,30),(15,44),(22,41),(16,27),(28,27)]
@@ -191,7 +217,7 @@ def pre1(u):        # the word squeezes into its own full stop, the dot grows in
         Q.text((X,by+92*(1-SPR(u-.95,20,.85))),la,font=fa,fill='white',anchor='lm');Q.text((X+wa,by+92*(1-SPR(u-1.03,20,.85))),lb,font=fa,fill=(255,196,40),anchor='lm')
         mk=Image.new('L',(W,H));ImageDraw.Draw(mk).rounded_rectangle([540-hwid+20,by-46,540+hwid-20,by+46],10,fill=255);cv.paste(o,(0,0),Image.composite(o.getchannel('A'),Image.new('L',(W,H)),mk))
     if u>IR0: iris(cv,1500*(1-c01((u-IR0)/(PRE-IR0)))**1.6,-.9*(1-c01((u-IR0)/(PRE-IR0))),(540,900))
-    z=sm((u-.6)/.7);X,Yc=mix(1010,770,z),mix(1560,925,z);cs=2*(1-.14*math.sin(math.pi*c01((u-CLK+.05)/.2)));D_=ImageDraw.Draw(cv)
+    z=sm((u-.6)/.7);X,Yc=mix(1010,770,z),mix(1560,905,z);cs=2*(1-.14*math.sin(math.pi*c01((u-CLK+.05)/.2)));D_=ImageDraw.Draw(cv)
     if u<PRE-.02: D_.polygon([(X+x*cs,Yc+y_*cs) for x,y_ in CUR],fill='white',outline=ink,width=5)
     return cv
 def pre(u): return Image.fromarray(np.mean([np.asarray(pre1(max(0,u+q/960)).convert('RGB')).astype('f4') for q in(-7,-5,-3,-1,1,3,5,7)],0).astype('u1'))
@@ -218,14 +244,14 @@ def frame(n):
     for c in(S3,S4,S5,S7):
         if c-.18<T<c+.22:
             k=sm((T-c+.18)/.4);A_=scene(min(T,c-.001));B_=scene(max(T,c+.001))
-            if c==S3: doc(A_,T,1460);doc(B_,T,1460)
-            if c==S5: doc(B_,T,1460)
-            if c==S7: doc(A_,T,1460,x=862)
-            if c==S4: doc(A_,min(T,c+.0),1460,x=215)
+            if c==S3: ledge(A_,170,UPY,1);doc(A_,T);ledge(B_,170,UPY,1,True);doc(B_,T)
+            if c==S5: ledge(B_,905,UPY,1,True);doc(B_,T)
+            if c==S7: ledge(A_,905,UPY,1,True);doc(A_,T,UPY,x=905)
+            if c==S4: ledge(A_,170,UPY,1,True);doc(A_,min(T,c+.0),UPY,x=170)
             cv=wipe(A_,B_,k);break
     if cv is None:
         cv=scene(T)
-        if S3<=T<S4 or S5<=T<S7: doc(cv,T,1460)
+        if S3<=T<S4 or S5<=T<S7: ledge(cv,170 if T<S4 else 905,UPY,1,True);doc(cv,T)
     if T<S3-.1 or S4+.2<T<S5-.15 : caption4(cv,T)
     if T>5.6: ImageDraw.Draw(cv).text((540,1885 if S3<T<S4 or S5<T<S7 else 1858),'3D model: Z-Anatomy / BodyParts3D (DBCLS), CC BY-SA 4.0, oʻzgartirilgan',font=F(20,'Regular'),fill=(150,172,195),anchor='mm')
     return opening(cv,T).convert('RGB')
@@ -239,12 +265,15 @@ if __name__=='__main__':
         o.save('ft4.jpg')
     else:
         if sys.argv[1]!='mix':
-            P_=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','v6.mp4'],stdin=subprocess.PIPE)
+            P_=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','v7.mp4'],stdin=subprocess.PIPE)
             from concurrent.futures import ProcessPoolExecutor
             with ProcessPoolExecutor(4) as ex:
                 for z in ex.map(frame,range(NF),chunksize=4): P_.stdin.write(z.tobytes())
             P_.stdin.close();P_.wait()
         d1,d2=int((PRE+.9)*1000),int((PRE+4.92)*1000);inp=['-i','ovoz.mp3'];fc=[f'[1]aresample=48000,aformat=channel_layouts=stereo,volume=1.4,asplit[p][q];[p]atrim=0:2.72,afade=t=out:st=2.66:d=0.06,adelay={d1}:all=1[p1];[q]atrim=2.72,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,adelay={d2}:all=1[q1];[p1][q1]amix=2:normalize=0[v]']
         for j,(f,t,v) in enumerate(EV): inp+=['-i',f'sfx/{f}.mp3'];fc.append(f'[{j+2}]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={int((t+PRE)*1000)}:all=1[a{j}]')
-        fc=';'.join(fc)+';[v]'+''.join(f'[a{j}]' for j in range(len(EV)))+f'amix={len(EV)+1}:normalize=0,alimiter=limit=0.84:level=0,apad,atrim=0:{TOT}[a]'
-        subprocess.run(['ffmpeg','-v','error','-y','-i','v6.mp4',*inp,'-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',sys.argv[2]],check=True)
+        inp+=['-stream_loop','-1','-i','mus/cfae1a.mp3'];m=len(EV)+2
+        fc[0]=fc[0].replace('amix=2:normalize=0[v]','amix=2:normalize=0,apad,atrim=0:%s,asplit[v][sc]'%TOT)
+        fc.append(f'[{m}]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{TOT},highpass=f=70,equalizer=f=2200:t=q:w=1:g=-4,volume=0.32,afade=t=in:d=0.4,afade=t=out:st={TOT-1.8}:d=1.8[mm];[mm][sc]sidechaincompress=threshold=0.02:ratio=2.2:attack=40:release=450[mus]')
+        fc=';'.join(fc)+';[mus][v]'+''.join(f'[a{j}]' for j in range(len(EV)))+f'amix={len(EV)+2}:normalize=0,alimiter=limit=0.84:level=0,apad,atrim=0:{TOT}[a]'
+        subprocess.run(['ffmpeg','-v','error','-y','-i','v7.mp4',*inp,'-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',sys.argv[2]],check=True)

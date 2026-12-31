@@ -7,3 +7,5 @@ Tartib (Blender 5.3 `bpy`, Playwright, ffmpeg; ../ dagi film3.py, job.py, ovoz v
 
 Shriftlar: Montserrat, Architects Daughter (OFL). Tizza modeli: Z-Anatomy / BodyParts3D (DBCLS), CC BY-SA 4.0, oʻzgartirilgan.
 Bemor klipi, vizitka va tayyor video bu yerda saqlanmaydi (repo ochiq).
+
+Musiqa: "Evening Sunset", Muyo5438, CC0 1.0 (https://freesound.org/people/Muyo5438/sounds/714927) – `mus/cfae1a.mp3`.
