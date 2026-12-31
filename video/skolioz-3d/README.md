@@ -31,3 +31,16 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -i snd.wav -vf "fade=out:st=29.3:d=0.7,f
 ### «Клиника Вобкент» овози билан
 `vo-klinika.json` (субтитр ва саҳна вақтлари), `avatar/klinika.json` (эски → янги нутқ вақти). `MODE=vo-klinika`, `RETIME=avatar/klinika.json`, `python3 sound.py bed.wav vo avatar/klinika.json`.
 Овоз файли ва шифокор ролиги репода сақланмайди.
+
+## Kirish animatsiyasi va rasmli kartochkalar (`avatar/intro.py`, `avatar/cards.py`)
+
+`HOOKV=<shifokorning ovozi.wav>` berilsa, `film.py` boshiga «СКОЛИОЗ.» soʻzi → nuqta → «Физиотерапия керакми?» tugmasi → bosish → olti bargli
+diafragma kirishini qoʻyadi (foydalanuvchining intro prompti asosida), keyin `CLIP=rentgen2.mp4`. Film ustiga rasm va stikerlar tushadi.
+Rasmlar repoda yoʻq, ish papkasidagi `px/` ga yuklanadi (Pixabay Content License, manba koʻrsatish shart emas):
+
+| fayl | Pixabay raqami |
+|---|---|
+| `mashq.jpg` | 8626304 |
+| `massaj.jpg` | 1778029 |
+| `apparat.jpg` | 3336938 |
+| `korset.jpg` | 10192744 (qomat korseti; skolioz uchun maxsus korset emas) |
